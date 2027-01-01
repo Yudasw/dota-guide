@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dota 2 Ranked Mode Playbook (Patch 7.42a)</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS — DOTA 2 ESPORTS DARK OBSIDIAN, CRIMSON & GOLD
+    ========================================================================== */
+    :root {
+      --bg-obsidian: #0c0f14;
+      --bg-surface: #131821;
+      --bg-elevated: #1a212e;
+      --bg-input: #0e1219;
+      --border-card: #232b3a;
+      --border-gold: rgba(212, 175, 55, 0.38);
+      --border-gold-strong: rgba(212, 175, 55, 0.8);
+      --crimson: #e14b3c;
+      --crimson-bg: rgba(225, 75, 60, 0.14);
+      --crimson-border: rgba(225, 75, 60, 0.5);
+      --gold: #d4af37;
+      --gold-light: #f3d778;
+      --text-main: #edf1f7;
+      --text-muted: #98a4b8;
+      --text-dim: #69758a;
+
+      /* 5 Role Color Tokens */
+      --pos1: #ef4444;
+      --pos1-bg: rgba(239, 68, 68, 0.14);
+      --pos2: #a855f7;
+      --pos2-bg: rgba(168, 85, 247, 0.15);
+      --pos3: #f59e0b;
+      --pos3-bg: rgba(245, 158, 11, 0.14);
+      --pos4: #38bdf8;
+      --pos4-bg: rgba(56, 189, 248, 0.14);
+      --pos5: #10b981;
+      --pos5-bg: rgba(16, 185, 129, 0.14);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-display: Georgia, "Times New Roman", Cambria, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.52;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 10% 0%, rgba(225, 75, 60, 0.10), transparent 34%),
+        radial-gradient(circle at 90% 2%, rgba(212, 175, 55, 0.08), transparent 34%),
+        radial-gradient(circle at 50% 100%, rgba(168, 85, 247, 0.06), transparent 45%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-obsidian); }
+    ::-webkit-scrollbar-thumb { background: #293244; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* =========================================================================
+       VALVE CDN IMAGE WRAPPERS & FALLBACKS
+    ========================================================================== */
+    .hero-img-wrap {
+      width: 64px;
+      height: 36px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-card);
+      background: var(--bg-input);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-img-wrap.lg {
+      width: 96px;
+      height: 54px;
+      border-radius: 9px;
+      border-color: var(--gold);
+    }
+    .hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .item-img-wrap {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1.5px solid #2f3a4f;
+      background: #0a0d12;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .item-img-wrap.gold { border-color: var(--gold); }
+    .item-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* =========================================================================
+       STICKY HEADER & TABS
+    ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 15, 20, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--crimson), var(--gold));
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .brand-logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      background: var(--bg-obsidian);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--gold-light);
+    }
+    .pill-patch {
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--crimson-bg);
+      color: #fca5a5;
+      border: 1px solid var(--crimson-border);
+    }
+    .pill-date {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+    }
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mini-stats-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 11px;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: border-color 0.18s;
+    }
+    .mini-stats-pill:hover { border-color: var(--gold-light); }
+    .mini-stat-block { display: flex; flex-direction: column; }
+    .mini-stat-label { font-size: 0.64rem; text-transform: uppercase; color: var(--text-dim); font-weight: 700; letter-spacing: 0.04em; }
+    .mini-stat-val { font-size: 0.88rem; font-weight: 800; color: var(--gold-light); }
+    .mini-stat-div { width: 1px; height: 24px; background: var(--border-card); }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 10px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s;
+      font-family: inherit;
+    }
+    .tab-btn:hover { color: var(--text-main); border-color: var(--border-gold); background: rgba(255,255,255,0.03); }
+    .tab-btn.active {
+      background: rgba(225, 75, 60, 0.16);
+      color: #fff;
+      border-color: var(--crimson);
+      box-shadow: 0 0 14px rgba(225, 75, 60, 0.18);
+    }
+
+    /* =========================================================================
+       COMMON LAYOUT & TYPOGRAPHY
+    ========================================================================== */
+    main { flex: 1; padding: 20px 0 46px; }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card-gold { border-color: var(--border-gold); }
+    .card-alert {
+      background: linear-gradient(135deg, rgba(225, 75, 60, 0.12), rgba(245, 158, 11, 0.08));
+      border: 1.5px solid var(--crimson-border);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-sub { font-size: 0.82rem; color: var(--text-muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-crimson { background: var(--crimson-bg); color: #fca5a5; border: 1px solid var(--crimson-border); }
+    .badge-gold    { background: rgba(212, 175, 55, 0.16); color: var(--gold-light); border: 1px solid var(--border-gold); }
+    .badge-green   { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.48); }
+    .badge-blue    { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .badge-purple  { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.48); }
+
+    .box-inset {
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    /* =========================================================================
+       TAB 1: RADAR & SECURITY
+    ========================================================================== */
+    .timeline-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tl-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .tl-item.live { border-left-color: var(--pos5); }
+    .tl-item.soon { border-left-color: var(--crimson); }
+    .tl-label { font-size: 0.68rem; font-weight: 800; color: var(--text-dim); text-transform: uppercase; }
+    .tl-val { font-size: 0.94rem; font-weight: 800; color: #fff; margin: 2px 0; }
+    .tl-note { font-size: 0.74rem; color: var(--text-muted); }
+
+    .hero-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .hero-signal-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-signal-card.high { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.07); }
+    .hero-signal-card.low  { border-color: rgba(239, 68, 68, 0.42); background: rgba(239, 68, 68, 0.05); }
+
+    /* =========================================================================
+       TAB 2: 5 ROLE PLAYBOOK & TIMING TABLE
+    ========================================================================== */
+    .role-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .role-btn {
+      flex: 1 1 160px;
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1.5px solid var(--border-card);
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.16s;
+    }
+    .role-btn:hover { color: #fff; border-color: var(--border-gold); }
+    .role-btn .r-pos { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .role-btn .r-name { font-size: 0.9rem; font-weight: 700; color: #fff; margin-top: 2px; }
+    .role-btn.active[data-pos="1"] { border-color: var(--pos1); background: var(--pos1-bg); }
+    .role-btn.active[data-pos="2"] { border-color: var(--pos2); background: var(--pos2-bg); }
+    .role-btn.active[data-pos="3"] { border-color: var(--pos3); background: var(--pos3-bg); }
+    .role-btn.active[data-pos="4"] { border-color: var(--pos4); background: var(--pos4-bg); }
+    .role-btn.active[data-pos="5"] { border-color: var(--pos5); background: var(--pos5-bg); }
+
+    .item-chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .item-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: 9px;
+      padding: 6px 10px 6px 6px;
+      font-size: 0.76rem;
+      color: var(--text-main);
+    }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+    .fpill {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .fpill:hover { color: #fff; border-color: var(--border-gold); }
+    .fpill.active { background: rgba(212, 175, 55, 0.2); color: var(--gold-light); border-color: var(--gold); }
+
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: 10px; border: 1px solid var(--border-card); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th {
+      background: var(--bg-elevated);
+      color: var(--gold-light);
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border-card);
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(35, 43, 58, 0.7);
+      vertical-align: top;
+      color: var(--text-main);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    /* =========================================================================
+       TAB 3: DOSSIER BEX & BOGG
+    ========================================================================== */
+    .dossier-hero-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(12, 15, 20, 0.96) 65%);
+      border: 1px solid rgba(168, 85, 247, 0.48);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stat-box-label { font-size: 0.68rem; color: var(--text-dim); font-weight: 700; text-transform: uppercase; }
+    .stat-box-val { font-size: 1.05rem; font-weight: 800; color: var(--gold-light); margin-top: 2px; }
+    .stat-box-sub { font-size: 0.7rem; color: var(--text-muted); }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .counter-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       TAB 4: COUNTER ITEM MATRIX
+    ========================================================================== */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
+    }
+    .matrix-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.16s;
+    }
+    .matrix-card:hover { border-color: var(--border-gold); }
+
+    /* =========================================================================
+       TAB 5: RANKED SESSION & MMR TRACKER
+    ========================================================================== */
+    .tilt-banner {
+      background: linear-gradient(135deg, rgba(225, 75, 60, 0.22), rgba(245, 158, 11, 0.14));
+      border: 1.5px solid var(--crimson);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tilt-banner.show { display: flex; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .input, .select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: 9px;
+      color: var(--text-main);
+      padding: 9px 11px;
+      font-size: 0.83rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--gold); }
+
+    .btn {
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      border: 1px solid var(--border-card);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--gold); color: var(--gold-light); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson), #b83226);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.08); color: #fff; }
+    .btn-danger.confirming { background: rgba(225, 75, 60, 0.25); border-color: var(--crimson); color: #fecdd3; }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.15s;
+    }
+    .checklist-item:hover { border-color: var(--border-gold); }
+    .checklist-item.checked { border-color: var(--pos5); background: rgba(16, 185, 129, 0.08); color: #a7f3d0; }
+    .chk-box {
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
+      border: 2px solid var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .checklist-item.checked .chk-box { background: var(--pos5); border-color: var(--pos5); color: #052017; }
+
+    .match-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-left: 4px solid var(--pos5);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+    .match-row.loss { border-left-color: var(--crimson); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      display: none;
+    }
+    .toast.show { display: block; animation: fadeIn 0.2s ease; }
+
+    footer {
+      border-top: 1px solid var(--border-card);
+      background: rgba(12, 15, 20, 0.94);
+      padding: 16px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       STICKY HEADER
+  ========================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-logo"><div class="brand-logo-inner">⚔️</div></div>
+          <div>
+            <div class="brand-title-row">
+              <h1 class="brand-title">DOTA 2 RANKED MODE PLAYBOOK</h1>
+              <span class="pill-patch">Patch 7.42a</span>
+              <span class="pill-date">Desember 2026</span>
+            </div>
+            <p class="brand-sub">Panduan Objektif Solo Queue • Valve CDN Icons • Dossier Bex &amp; Bogg • MMR Tracker</p>
+          </div>
+        </div>
+
+        <div class="mini-stats-pill" onclick="switchTab('tracker')" title="Klik untuk buka Ranked Tracker">
+          <div class="mini-stat-block">
+            <span class="mini-stat-label">Current MMR</span>
+            <span id="hdr-mmr" class="mini-stat-val">3000</span>
+          </div>
+          <div class="mini-stat-div"></div>
+          <div class="mini-stat-block">
+            <span class="mini-stat-label">Session W-L</span>
+            <span id="hdr-wl" class="mini-stat-val">0W - 0L</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="radar" onclick="switchTab('radar')">📡 Radar 7.42a &amp; Keamanan</button>
+        <button class="tab-btn" data-tab="roles" onclick="switchTab('roles')">🧭 Panduan 5 Role &amp; Macro</button>
+        <button class="tab-btn" data-tab="bex" onclick="switchTab('bex')">👁️ Dossier Bex &amp; Bogg</button>
+        <button class="tab-btn" data-tab="counters" onclick="switchTab('counters')">🛡️ Matriks Item Counter</button>
+        <button class="tab-btn" data-tab="tracker" onclick="switchTab('tracker')">📈 Ranked &amp; MMR Tracker</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =======================================================================
+         TAB 1: RADAR 7.42a & KEAMANAN RANKED
+    ======================================================================== -->
+    <section id="panel-radar" class="tab-panel active">
+      <!-- Alert Keamanan Akun -->
+      <div class="card card-alert">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+          <h2 class="section-title" style="color:#fda4af; margin-bottom:0;">🚨 ALERT KEAMANAN AKUN: EXPLOIT &amp; BAN WAVE (24–27 DESEMBER 2026)</h2>
+          <span class="badge badge-crimson">WAJIB BACA SEBELUM QUEUE</span>
+        </div>
+        <p style="font-size:0.83rem; color:#ffe4e6; margin-bottom:10px;">
+          Berdasarkan peringatan analis Team Spirit <strong>Denis "sikle" Lerman</strong> (25 Des) dan patch darurat Valve (24 Des), sempat marak exploit ranked berupa <strong>duplikasi item</strong>, <strong>gold abnormal</strong>, <strong>memindahkan neutral enchantment</strong>, dan <strong>ability spam</strong> (seperti <em>Leshrac Pulse Nova</em> yang sudah ditambal 24 Des). Valve langsung menjatuhkan <strong>ban permanen</strong> kepada pelaku.
+        </p>
+        <div class="grid-3">
+          <div class="box-inset" style="border-color:rgba(225,75,60,0.45);">
+            <strong style="color:#fca5a5; font-size:0.8rem;">1. JANGAN Sentuh Item Duplikat</strong>
+            <p style="font-size:0.76rem; color:var(--text-muted); margin-top:3px;">Jika ada pemain melakukan duplikasi item di match, <strong>jangan pernah memungut, memakai, atau mengambil untung</strong>—pemain yang ikut menikmati exploit juga berisiko kena ban permanen.</p>
+          </div>
+          <div class="box-inset" style="border-color:rgba(245,158,11,0.45);">
+            <strong style="color:#fcd34d; font-size:0.8rem;">2. Report Instan &amp; Main Bersih</strong>
+            <p style="font-size:0.76rem; color:var(--text-muted); margin-top:3px;">Langsung report pelaku dari scoreboard, selesaikan match secara normal tanpa ikut-ikutan bug, dan simpan Match ID untuk jaga-jaga.</p>
+          </div>
+          <div class="box-inset" style="border-color:rgba(16,185,129,0.45);">
+            <strong style="color:#6ee7b7; font-size:0.8rem;">3. Update False VAC Ban (27 Des)</strong>
+            <p style="font-size:0.76rem; color:var(--text-muted); margin-top:3px;">Valve sudah mulai mencabut <em>false VAC ban</em> bagi pemain jujur yang tidak sengaja mendapat bounty besar saat membunuh abuser. Tetap waspada dan bermain bersih.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Patch Status Card -->
+      <div class="card card-gold">
+        <h2 class="section-title">📡 Status Patch Terverifikasi (Desember 2026)</h2>
+        <p class="section-sub">Catatan penting: Update event pada <strong>3, 7, dan 9 Desember 2026</strong> (termasuk rilis Bex &amp; Bogg dan update Midway of Madness) <strong>tidak mengubah nomor patch</strong>.</p>
+        <div class="timeline-row">
+          <div class="tl-item live">
+            <div class="tl-label">Versi Live Saat Ini</div>
+            <div class="tl-val" style="color:#6ee7b7;">Patch 7.42a</div>
+            <div class="tl-note">Rilis 24 Nov 2026 (menyusul Patch 7.42 pada 18 Nov 2026).</div>
+          </div>
+          <div class="tl-item soon">
+            <div class="tl-label">Prediksi Patch 7.42b</div>
+            <div class="tl-val" style="color:#fca5a5;">Bisa Turun Kapan Saja</div>
+            <div class="tl-note">Jeda historis letter patch Valve rata-rata 11–29 hari; balance update kecil sudah jatuh tempo.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-label">Jendela Major Patch 7.43</div>
+            <div class="tl-val" style="color:var(--gold-light);">27 Jan – 15 Jul 2027</div>
+            <div class="tl-note">Rata-rata siklus major patch mengarah ke sekitar <strong>20 April 2027</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transparansi Data Meta 7.42a -->
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+          <h2 class="section-title" style="margin-bottom:0;">⚖️ Transparansi Data Meta 7.42a (Analisa Jujur)</h2>
+          <span class="badge badge-gold">Sampel OpenDota: 501.326 Match Ranked (9–12 Des)</span>
+        </div>
+        <p class="section-sub" style="margin-bottom:14px;">
+          Sesuai prinsip analisa objektif, panduan ini <strong>tidak mengarang tier list palsu 128 hero</strong>. Di bawah ini hanya sinyal performa yang benar-benar terverifikasi dari sampel 501.326 pertandingan ranked Patch 7.42a:
+        </p>
+
+        <div style="margin-bottom:16px;">
+          <div style="font-size:0.74rem; font-weight:800; color:#6ee7b7; text-transform:uppercase; margin-bottom:6px;">▲ Terkonfirmasi Performa Tinggi di Sampel</div>
+          <div id="meta-high-grid" class="hero-mini-grid"></div>
+        </div>
+
+        <div>
+          <div style="font-size:0.74rem; font-weight:800; color:#fca5a5; text-transform:uppercase; margin-bottom:6px;">▼ Terkonfirmasi Performa Rendah di Sampel (&lt; 46% Overall Win Rate)</div>
+          <div id="meta-low-grid" class="hero-mini-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: PANDUAN 5 ROLE (POS 1–5) & TIMING MACRO
+    ======================================================================== -->
+    <section id="panel-roles" class="tab-panel">
+      <div class="role-selector" id="role-selector">
+        <button class="role-btn active" data-pos="1" onclick="selectRole(1)">
+          <div class="r-pos" style="color:var(--pos1);">Pos 1</div>
+          <div class="r-name">Safe Lane Carry</div>
+        </button>
+        <button class="role-btn" data-pos="2" onclick="selectRole(2)">
+          <div class="r-pos" style="color:var(--pos2);">Pos 2</div>
+          <div class="r-name">Midlaner</div>
+        </button>
+        <button class="role-btn" data-pos="3" onclick="selectRole(3)">
+          <div class="r-pos" style="color:var(--pos3);">Pos 3</div>
+          <div class="r-name">Offlaner</div>
+        </button>
+        <button class="role-btn" data-pos="4" onclick="selectRole(4)">
+          <div class="r-pos" style="color:var(--pos4);">Pos 4</div>
+          <div class="r-name">Soft Support</div>
+        </button>
+        <button class="role-btn" data-pos="5" onclick="selectRole(5)">
+          <div class="r-pos" style="color:var(--pos5);">Pos 5</div>
+          <div class="r-name">Hard Support</div>
+        </button>
+      </div>
+
+      <div id="role-detail-card" class="card card-gold"></div>
+
+      <!-- Cheat Sheet Timing Objektif Map -->
+      <div class="card">
+        <h2 class="section-title">⏱️ Cheat Sheet Timing Objektif Map Dota 2</h2>
+        <p class="section-sub">Hafalkan timer ini untuk unggul XP, Gold, dan kontrol map di Solo Queue.</p>
+        <div class="filter-pills" id="timing-pills">
+          <button class="fpill active" data-tf="ALL" onclick="filterTiming('ALL', this)">Semua</button>
+          <button class="fpill" data-tf="rune" onclick="filterTiming('rune', this)">Runes &amp; Lotus</button>
+          <button class="fpill" data-tf="neutral" onclick="filterTiming('neutral', this)">Neutral &amp; Map</button>
+          <button class="fpill" data-tf="boss" onclick="filterTiming('boss', this)">Tormentor, Roshan &amp; Buyback</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:160px;">Objektif</th>
+                <th style="width:155px;">Timing / Interval</th>
+                <th>Tindakan Wajib di Solo Queue</th>
+              </tr>
+            </thead>
+            <tbody id="timing-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: DOSSIER BEX & BOGG (HERO BARU #128)
+    ======================================================================== -->
+    <section id="panel-bex" class="tab-panel">
+      <div class="dossier-hero-banner">
+        <div id="bex-emblem-slot" style="flex-shrink:0;"></div>
+        <div style="flex:1; min-width:240px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:4px;">
+            <h2 style="font-family:var(--font-display); font-size:1.4rem; color:#fff;">BEX &amp; BOGG</h2>
+            <span class="badge badge-purple">Hero Baru #128 • Ranged INT</span>
+            <span class="badge badge-gold">Pos 4/5 Utama • ~25% Mid</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-muted);">
+            Hero duet Intelligence jarak jauh (<strong>600 Attack Range</strong>, <strong>295 MS</strong>, tanpa skill escape di luar ultimate). Data di bawah terverifikasi dari <strong>501.326 match ranked OpenDota (9–12 Des 2026)</strong> &amp; <strong>20 game High-MMR (5.000–5.500 MMR)</strong>.
+          </p>
+          <div class="stat-strip">
+            <div class="stat-box">
+              <div class="stat-box-label">Overall Win Rate</div>
+              <div class="stat-box-val">46.2%</div>
+              <div class="stat-box-sub">Muncul di 68% match</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-label">Win Rate per Rank</div>
+              <div class="stat-box-val" style="font-size:0.88rem;">51.0% ➔ 45.6% ➔ 42.9%</div>
+              <div class="stat-box-sub">Herald ➔ Legend ➔ Divine</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-label">Tren Harian</div>
+              <div class="stat-box-val" style="color:#6ee7b7; font-size:0.88rem;">41.1% ➔ 45.2% ➔ 47.3%</div>
+              <div class="stat-box-sub">Naik seiring adaptasi build</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-label">Kombo 1 Target</div>
+              <div class="stat-box-val" style="color:#d8b4fe;">114 Madness</div>
+              <div class="stat-box-sub">Melewati batas 100 tanpa dispel</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mekanik Mouth of Madness -->
+      <div class="card card-gold">
+        <h3 class="section-title">🌀 Mekanik Innate: Mouth of Madness</h3>
+        <p style="font-size:0.82rem; color:var(--text-main); margin-top:6px;">
+          Setiap serangan biasa menambah <strong>+5 Madness</strong>, dan semua spell menambah stack lebih besar. Begitu musuh mencapai <strong>100 stack</strong>, mereka terkena status <strong>Mad selama 2,5 detik</strong>: mendapat <strong>+150 Attack Speed, +150 Attack Range, +35% Movement Speed</strong>, dan dipaksa menyerang teman terdekat (atau diri sendiri) sebesar <strong>35% attack damage + 20 magic damage + 10 Madness</strong>. Stack berkurang <strong>20/detik</strong> setelah 6 detik tanpa stack baru.
+        </p>
+      </div>
+
+      <!-- Skill Breakdown Table -->
+      <div class="card">
+        <h3 class="section-title">📘 Skill Breakdown &amp; Aghanim's</h3>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:170px;">Skill</th>
+                <th>Efek &amp; Angka Terverifikasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--gold-light);">Q — Cosmic Horrors</strong><br><span class="badge badge-blue" style="margin-top:4px;">CD 16s</span></td>
+                <td>Root <strong>1 / 1.5 / 2 / 2.5s</strong>, damage <strong>50 / 75 / 100 / 125</strong> (+8 Madness dari root). Memunculkan <em>Cosmic Horrors</em> berdurasi <strong>14 detik</strong> yang menambah <strong>+4 Madness per hit</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--gold-light);">W — Eldritch Grasp</strong><br><span class="badge badge-blue" style="margin-top:4px;">CD 26–14s</span></td>
+                <td>Slow <strong>25–40%</strong>, menarik musuh setelah 3 detik, damage <strong>60–150</strong> (+12 Madness selama 3s + 14 Madness saat tarikan).</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--gold-light);">E — Shriek of Shuggoth</strong><br><span class="badge badge-blue" style="margin-top:4px;">CD 21–12s</span></td>
+                <td>Channeling cone <strong>4 detik</strong>: <strong>50–200 damage/s</strong> &amp; <strong>20 Madness/s</strong> (total <strong>80 Madness</strong>). Bisa di-cancel oleh stun/silence!</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--gold-light);">R — The Howling Mass</strong><br><span class="badge badge-purple" style="margin-top:4px;">12–14s Form</span></td>
+                <td>Bentuk berguling selama <strong>12–14s</strong>, barrier <strong>600 / 1200 / 1800</strong>, <strong>100% slow resistance</strong>. Menggigit musuh dalam radius 250 sebesar <strong>100 / 140 / 180 dmg/s</strong> &amp; <strong>18 / 20 / 22 Madness/s</strong>. Selama ulti, Shriek menghantam <strong>550 AoE</strong> di sekitar.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--gold-light);">Sub — Engorge</strong></td>
+                <td>Menelan musuh selama <strong>2 detik</strong> (tidak bisa menerima damage luar sampai dimuntahkan), <strong>150–300 damage</strong> &amp; <strong>25 Madness</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#6ee7b7;">Aghanim's Shard</strong></td>
+                <td>Cosmic Horrors +5s durasi, terbelah jadi <strong>2 Lesser Horrors</strong> saat mati, dan memunculkan 1 Cosmic Horror tiap <strong>300 barrier</strong> hilang saat Howling Mass.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#d8b4fe;">Aghanim's Scepter</strong></td>
+                <td>Menambah <strong>Tendril from Beyond</strong> (22s, tak terkontrol): menghantam garis dari jarak 800 sebesar <strong>350 dmg + 15 Madness tiap 1.5s</strong> ke musuh dengan Madness tertinggi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- High-MMR Build -->
+      <div class="card card-gold">
+        <h3 class="section-title">🏆 Build High-MMR (20 Game 5.000–5.500 MMR)</h3>
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="box-inset">
+            <strong style="color:var(--gold-light); font-size:0.82rem;">Skill Order &amp; Talents</strong>
+            <ul style="margin:6px 0 0 18px; font-size:0.79rem; color:var(--text-muted); display:flex; flex-direction:column; gap:5px;">
+              <li><strong>Lv 1:</strong> Q Cosmic Horrors (15/20 game). <strong>Lv 2 &amp; 3:</strong> E Shriek. <strong>Lv 6:</strong> R Howling Mass.</li>
+              <li><strong>Max Pertama:</strong> E Shriek (12/20) atau Q Cosmic Horrors (7/20). W Eldritch Grasp dimax terakhir.</li>
+              <li><strong>Talent Lv 15:</strong> <code>-15s Howling Mass CD</code> (menang <strong>16–4</strong>).</li>
+              <li><strong>Talent Lv 25:</strong> <code>+100 Cosmic Horror Speed</code> (menang <strong>8–2</strong>).</li>
+            </ul>
+          </div>
+          <div class="box-inset">
+            <strong style="color:var(--gold-light); font-size:0.82rem;">Progresi Item (Trik: Cast R di luar vision ➔ Blink masuk!)</strong>
+            <div id="bex-items-wrap" class="item-chip-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Counter Matrix -->
+      <div class="card">
+        <h3 class="section-title">🎯 Matriks Counter Bex &amp; Bogg (Win Rate Bex &amp; Bogg Melawan Mereka)</h3>
+        <div class="box-inset" style="border-color:rgba(16,185,129,0.45); background:rgba(16,185,129,0.06); margin:10px 0 12px;">
+          <strong style="color:#6ee7b7; font-size:0.82rem;">Cara Counter di Game:</strong>
+          <span style="font-size:0.8rem; color:var(--text-main);">
+            <strong>Strong Dispel</strong> langsung menghapus status Madness • <strong>Stun / Silence</strong> membatalkan 4 detik channeling <em>Shriek</em> • Tekan <strong>BKB SEBELUM mencapai 100 Madness</strong> (tidak ada satu pun spell mereka yang menembus debuff immunity).
+          </span>
+        </div>
+        <div id="bex-counter-grid" class="counter-grid"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 4: MATRIKS ITEM COUNTER SITUASIONAL
+    ======================================================================== -->
+    <section id="panel-counters" class="tab-panel">
+      <div class="card card-gold" style="margin-bottom:14px;">
+        <h2 class="section-title">🛡️ Matriks Item Counter Situasional (Mid-Game Quick Check)</h2>
+        <p class="section-sub">Pilih masalah musuh di bawah ini untuk langsung melihat item jawaban, timing pemakaian, dan kesalahan umum yang harus dihindari.</p>
+        <div class="filter-pills" id="counter-pills"></div>
+      </div>
+      <div id="counter-matrix-grid" class="matrix-grid"></div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 5: RANKED SESSION & MMR TRACKER
+    ======================================================================== -->
+    <section id="panel-tracker" class="tab-panel">
+      <!-- Anti-Tilt Banner (Auto shows on 2+ consecutive losses) -->
+      <div id="tilt-banner" class="tilt-banner">
+        <div>
+          <strong style="color:#fecdd3; font-size:0.9rem;">🛑 ANTI-TILT ALERT: 2+ Kekalahan Beruntun Terdeteksi!</strong>
+          <p style="font-size:0.78rem; color:#ffe4e6; margin-top:2px;">Jangan <em>rage-queue</em>! Istirahat 15 menit, minum air, atau santai dulu di <strong>Midway of Madness</strong> sebelum lanjut push MMR.</p>
+        </div>
+        <span class="badge badge-crimson">STOP &amp; RESET MENTAL</span>
+      </div>
+
+      <!-- Dashboard Summary Cards -->
+      <div class="grid-4" style="margin-bottom:16px;">
+        <div class="card" style="margin-bottom:0;">
+          <div class="stat-box-label">Current MMR</div>
+          <div id="trk-current-mmr" style="font-size:1.55rem; font-weight:800; color:var(--gold-light); margin-top:4px;">3000</div>
+          <div style="margin-top:6px; display:flex; gap:6px; align-items:center;">
+            <input id="start-mmr-input" class="input" type="number" style="padding:5px 8px; font-size:0.76rem; width:95px;" value="3000" />
+            <button class="btn" style="padding:5px 9px; font-size:0.72rem;" onclick="updateStartMMR()">Set Awal</button>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="stat-box-label">Net Session MMR</div>
+          <div id="trk-net-mmr" style="font-size:1.55rem; font-weight:800; color:#fff; margin-top:4px;">0</div>
+          <div id="trk-wl-sub" style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">0 Menang • 0 Kalah</div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="stat-box-label">Overall Win Rate</div>
+          <div id="trk-wr" style="font-size:1.55rem; font-weight:800; color:#6ee7b7; margin-top:4px;">0%</div>
+          <div id="trk-total-games" style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">0 Total Match</div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="stat-box-label">Win Rate per Role</div>
+          <div id="trk-role-breakdown" style="font-size:0.74rem; color:var(--text-muted); margin-top:6px; display:flex; flex-direction:column; gap:3px;">Belum ada data match.</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Quick Log Form -->
+        <div class="card card-gold" style="margin-bottom:0;">
+          <h3 class="section-title">➕ Catat Hasil Match Ranked</h3>
+          <form id="match-form" onsubmit="addMatch(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label>Hasil</label>
+                <select id="m-result" class="select" onchange="syncDefaultDelta()">
+                  <option value="WIN">Menang (WIN)</option>
+                  <option value="LOSS">Kalah (LOSS)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Perubahan MMR</label>
+                <select id="m-delta" class="select">
+                  <option value="25">+25 (Normal)</option>
+                  <option value="50">+50 (Double Down)</option>
+                  <option value="-25">-25 (Normal)</option>
+                  <option value="-50">-50 (Double Down)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Role</label>
+                <select id="m-role" class="select">
+                  <option value="Pos 1">Pos 1 (Carry)</option>
+                  <option value="Pos 2">Pos 2 (Mid)</option>
+                  <option value="Pos 3">Pos 3 (Offlane)</option>
+                  <option value="Pos 4">Pos 4 (Soft Supp)</option>
+                  <option value="Pos 5">Pos 5 (Hard Supp)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Hero</label>
+                <input id="m-hero" class="input" type="text" placeholder="misal: Abaddon, Sniper" required />
+              </div>
+            </div>
+            <div class="field" style="margin-top:10px;">
+              <label>Pelajaran 1 Baris ("Kenapa menang/kalah?")</label>
+              <input id="m-note" class="input" type="text" placeholder="misal: Telat beli BKB lawan Bex & Bogg / disiplin Roshan menit 22" required />
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+              <button type="submit" class="btn btn-primary">Simpan Match</button>
+              <button type="button" class="btn" onclick="exportJSON()">📋 Export JSON</button>
+              <button type="button" id="btn-reset-trk" class="btn btn-danger" onclick="handleResetTracker()">↺ Reset Data</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Pre-Queue & Anti-Tilt Checklist -->
+        <div class="card" style="margin-bottom:0;">
+          <h3 class="section-title">✅ Pre-Queue &amp; Anti-Tilt Checklist</h3>
+          <p class="section-sub" style="margin-bottom:10px;">Centang sebelum menekan tombol <em>Find Match</em>.</p>
+          <div id="checklist-wrap" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- Match History -->
+      <div class="card" style="margin-top:16px;">
+        <h3 class="section-title">📜 Riwayat Match Sesi Ini</h3>
+        <div id="match-list" style="display:flex; flex-direction:column; gap:8px; margin-top:10px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>Dota 2 Ranked Mode Playbook (Patch 7.42a · Desember 2026) • Semua data tracker tersimpan lokal di browser Anda.</div>
+    <div style="margin-top:4px; opacity:0.85;">Ikon hero &amp; item menggunakan Valve Dota 2 CDN resmi dengan fallback SVG otomatis.</div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. VALVE CDN IMAGE HELPERS + COSMIC BEX & BOGG SVG EMBLEM
+    // =========================================================================
+    const CDN = "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react";
+
+    function esc(s) {
+      return String(s || "").replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+    }
+
+    function fallbackSVG(label, kind) {
+      const clean = (label || "?").replace(/[^A-Za-z0-9 ]/g, "").trim();
+      const parts = clean.split(/\s+/);
+      const init = parts.length > 1 ? (parts[0][0] + parts[1][0]).toUpperCase() : clean.slice(0, 2).toUpperCase();
+      const bg = kind === "hero" ? "#261630" : "#1c2433";
+      return `<svg viewBox="0 0 64 64" width="100%" height="100%" style="display:block;" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" fill="${bg}"/>
+        <text x="32" y="38" fill="#f3d778" font-family="Georgia,serif" font-size="20" font-weight="700" text-anchor="middle">${init}</text>
+      </svg>`;
+    }
+
+    window.onImgErr = function(el, label, kind) {
+      if (el && el.parentNode) el.outerHTML = fallbackSVG(label, kind);
+    };
+
+    function heroImg(slug, name, lg = false) {
+      return `<div class="hero-img-wrap ${lg ? 'lg' : ''}" title="${esc(name)}">
+        <img src="${CDN}/heroes/${slug}.png" alt="${esc(name)}" loading="lazy" onerror="onImgErr(this,'${esc(name)}','hero')" />
+      </div>`;
+    }
+
+    function itemImg(slug, name, size = 28, gold = false) {
+      const w = Math.round(size * 1.32);
+      return `<div class="item-img-wrap ${gold ? 'gold' : ''}" style="width:${w}px;height:${size}px;" title="${esc(name)}">
+        <img src="${CDN}/items/${slug}.png" alt="${esc(name)}" loading="lazy" onerror="onImgErr(this,'${esc(name)}','item')" />
+      </div>`;
+    }
+
+    function renderBexEmblem() {
+      return `<svg viewBox="0 0 96 96" width="84" height="84" xmlns="http://www.w3.org/2000/svg" style="border-radius:14px; border:2px solid #d4af37; box-shadow:0 0 22px rgba(168,85,247,0.35);">
+        <defs>
+          <radialGradient id="bexBg" cx="50%" cy="45%" r="60%">
+            <stop offset="0%" stop-color="#4c1d95"/>
+            <stop offset="65%" stop-color="#1e1035"/>
+            <stop offset="100%" stop-color="#0c0f14"/>
+          </radialGradient>
+        </defs>
+        <rect width="96" height="96" fill="url(#bexBg)"/>
+        <circle cx="48" cy="48" r="36" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.65"/>
+        <path d="M18 48 Q48 20 78 48 Q48 76 18 48 Z" fill="#12091f" stroke="#d4af37" stroke-width="2.2"/>
+        <circle cx="48" cy="48" r="11" fill="#a855f7"/>
+        <ellipse cx="48" cy="48" rx="4" ry="10" fill="#0c0f14"/>
+        <circle cx="45" cy="44" r="2.2" fill="#f3d778"/>
+        <text x="48" y="88" fill="#f3d778" font-family="Georgia,serif" font-size="9.5" font-weight="700" text-anchor="middle" letter-spacing="1">BEX &amp; BOGG</text>
+      </svg>`;
+    }
+
+    // =========================================================================
+    // 2. TAB SWITCHING & TOAST
+    // =========================================================================
+    function switchTab(id) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`panel-${id}`).classList.add('active');
+      document.querySelector(`.tab-btn[data-tab="${id}"]`).classList.add('active');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // =========================================================================
+    // 3. TAB 1: VERIFIED META SIGNALS
+    // =========================================================================
+    function renderTab1() {
+      const high = [
+        { name:"Abaddon", slug:"abaddon", note:"~56% Overall WR • #1 Counter Bex & Bogg" }
+      ];
+      const low = [
+        { name:"Terrorblade", slug:"terrorblade", note:"< 46% WR di sampel" },
+        { name:"Nature's Prophet", slug:"furion", note:"< 46% WR di sampel" },
+        { name:"Huskar", slug:"huskar", note:"< 46% WR di sampel" },
+        { name:"Timbersaw", slug:"shredder", note:"< 46% WR di sampel" },
+        { name:"Templar Assassin", slug:"templar_assassin", note:"< 46% WR di sampel" },
+        { name:"Lina", slug:"lina", note:"< 46% WR di sampel" }
+      ];
+
+      document.getElementById('meta-high-grid').innerHTML = high.map(h => `
+        <div class="hero-signal-card high">
+          ${heroImg(h.slug, h.name)}
+          <div>
+            <div style="font-size:0.84rem; font-weight:700; color:#6ee7b7;">${h.name}</div>
+            <div style="font-size:0.71rem; color:var(--text-muted);">${h.note}</div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('meta-low-grid').innerHTML = low.map(h => `
+        <div class="hero-signal-card low">
+          ${heroImg(h.slug, h.name)}
+          <div>
+            <div style="font-size:0.84rem; font-weight:700; color:#fca5a5;">${h.name}</div>
+            <div style="font-size:0.71rem; color:var(--text-muted);">${h.note}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 4. TAB 2: 5 ROLES & MAP OBJECTIVE TIMINGS
+    // =========================================================================
+    const ROLES_DATA = {
+      1: {
+        title:"Pos 1 — Safe Lane Carry", color:"var(--pos1)",
+        winCon:"Menjadi sumber damage utama untuk menghancurkan tower, Roshan, dan menutup game di mid-late game dengan disiplin farm & survival.",
+        early:"Fokus last-hit & deny (target 50+ LH menit 10), jaga creep equilibrium dekat tower, ambil Healing Lotus menit 3 & 6 jika aman, hindari mati konyol.",
+        mid:"Pindah ke area farm aman (triangle/offlane) saat tower safe lane terancam. Hanya join fight jika dekat tower atau saat item timing utama (misal BKB/Manta) jadi.",
+        late:"Selalu sisakan gold untuk Buyback! Ambil Aegis sebelum naik high ground, target support/backline atau kunci objektif tower terlebih dahulu.",
+        items:[
+          { n:"Power Treads", s:"power_treads" }, { n:"Battle Fury", s:"bfury" }, { n:"Manta Style", s:"manta" },
+          { n:"Black King Bar", s:"black_king_bar" }, { n:"Satanic", s:"satanic" }, { n:"Nullifier", s:"nullifier" }, { n:"Daedalus", s:"greater_crit" }
+        ],
+        mistakes:[
+          "Ikut war tidak penting di menit 12–18 sebelum item core/BKB jadi lalu mati beruntun.",
+          "Menunda BKB terlalu lama demi item damage sehingga mati kena chain-stun atau Madness.",
+          "Naik high ground tanpa Aegis dan tanpa menyimpan gold Buyback."
+        ]
+      },
+      2: {
+        title:"Pos 2 — Midlaner", color:"var(--pos2)",
+        winCon:"Mengontrol tempo early-mid game lewat keunggulan level, kontrol Power Rune, dan rotasi yang membuka ruang farm bagi Pos 1.",
+        early:"Menangkan kontrol wave sebelum menit 2/4 (Water Rune) dan menit 6 (Power Rune pertama). Push wave sebelum rotasi agar tower mid tidak gratis.",
+        mid:"Eksekusi smoke gank bersama Pos 4/3 untuk mengambil Tier 1 musuh, menguasai area Roshan, dan menekan carry musuh di hutan mereka.",
+        late:"Berperan sebagai secondary carry atau pengunci target krusial (Hex/Nullifier/Blink). Jaga posisi agar tidak terkena pick-off duluan.",
+        items:[
+          { n:"Bottle", s:"bottle" }, { n:"Blink Dagger", s:"blink" }, { n:"Black King Bar", s:"black_king_bar" },
+          { n:"Witch Blade", s:"witch_blade" }, { n:"Kaya and Sange", s:"kaya_and_sange" }, { n:"Scythe of Vyse", s:"sheepstick" }, { n:"Shiva's Guard", s:"shivas_guard" }
+        ],
+        mistakes:[
+          "AFK farming di mid sampai menit 20 saat side lane tim hancur dan musuh bebas mengambil map.",
+          "Rotasi terlalu sering tanpa push wave mid sehingga ketinggalan 2 level dan kehilangan tower mid.",
+          "Overcommit mengejar kill sampai ke Tier 2/3 tanpa vision lalu memberi streak gold ke musuh."
+        ]
+      },
+      3: {
+        title:"Pos 3 — Offlaner", color:"var(--pos3)",
+        winCon:"Menghancurkan kenyamanan carry musuh di laning, menjadi inisiator/frontliner utama, dan membawa item aura/disable tim.",
+        early:"Ganggu last-hit carry musuh, blok small camp musuh bersama Pos 4, dan paksa support musuh menghabiskan regen.",
+        mid:"Begitu Blink atau aura pertama (Pipe/Crimson/Vanguard) jadi, pimpin tim menghancurkan Tier 1 musuh dan kuasai hutan lawan.",
+        late:"Jangan takut mati pertama asalkan semua skill/inisiasi keluar sempurna dan menyerap spell musuh agar Pos 1–2 bebas memukul.",
+        items:[
+          { n:"Blink Dagger", s:"blink" }, { n:"Pipe of Insight", s:"pipe" }, { n:"Crimson Guard", s:"crimson_guard" },
+          { n:"Blade Mail", s:"blade_mail" }, { n:"Lotus Orb", s:"lotus_orb" }, { n:"Assault Cuirass", s:"assault" }, { n:"Black King Bar", s:"black_king_bar" }
+        ],
+        mistakes:[
+          "Bermain egois seperti Pos 1 kedua (beli Midas/Radiance tanpa aura) sehingga tim tidak punya inisiator.",
+          "Inisiasi terlalu jauh di depan saat tim belum siap atau belum dalam jarak follow-up.",
+          "Lupa membeli Lotus Orb / Pipe / Crimson saat draft musuh jelas penuh magic burst atau physical swarm."
+        ]
+      },
+      4: {
+        title:"Pos 4 — Soft Support", color:"var(--pos4)",
+        winCon:"Menciptakan kekacauan di seluruh map, mengamankan rune untuk mid, dan menyediakan catch/disrupt di teamfight.",
+        early:"Blok small camp musuh, tarik creep jika perlu, dan rotasi ke mid pada menit 5:45 untuk mengamankan Power Rune menit 6 & Wisdom menit 7.",
+        mid:"Beli Smoke of Deceit, pasang deep ward di hutan musuh, dan bantu Pos 2/3 melakukan pick-off sebelum objektif.",
+        late:"Fokus membatalkan channeling musuh (seperti Shriek Bex & Bogg), mengunci core musuh, dan menyelamatkan rekan dengan Force/Eul's.",
+        items:[
+          { n:"Arcane Boots", s:"arcane_boots" }, { n:"Spirit Vessel", s:"spirit_vessel" }, { n:"Force Staff", s:"force_staff" },
+          { n:"Eul's Scepter", s:"cyclone" }, { n:"Blink Dagger", s:"blink" }, { n:"Lotus Orb", s:"lotus_orb" }, { n:"Aghanim's Shard", s:"aghanims_shard" }
+        ],
+        mistakes:[
+          "Meninggalkan Pos 3 sendirian di level 1–2 sebelum lane stabil sehingga Pos 3 mati berulang.",
+          "Menyerap farm core atau membuat item greedy tanpa membeli Smoke, Dust, dan Sentry.",
+          "Lupa kontes Wisdom Shrine/Rune di menit 7, 14, dan 21."
+        ]
+      },
+      5: {
+        title:"Pos 5 — Hard Support", color:"var(--pos5)",
+        winCon:"Memastikan Pos 1 selamat di lane, mengontrol vision/deward di area objektif, dan menjaga core tetap hidup di teamfight.",
+        early:"Bawa regen ekstra (Tango/Salve/Mango), unblock small camp sendiri, pull saat lane terlalu maju, dan amankan Healing Lotus menit 3 & 6.",
+        mid:"Pasang vision di area yang akan diperjuangkan (Roshan/Tier 2), bukan di tempat yang sudah aman. Selalu bawa TP untuk counter-gank.",
+        late:"Posisikan diri di belakang (fog of war) agar tidak mati duluan. Tugasmu menekan Glimmer/Force/Solar Crest tepat waktu ke carry.",
+        items:[
+          { n:"Arcane Boots", s:"arcane_boots" }, { n:"Glimmer Cape", s:"glimmer_cape" }, { n:"Force Staff", s:"force_staff" },
+          { n:"Solar Crest", s:"solar_crest" }, { n:"Pavise", s:"pavise" }, { n:"Aeon Disk", s:"aeon_disk" }, { n:"Ghost Scepter", s:"ghost" }
+        ],
+        mistakes:[
+          "Berdiri pasif di belakang carry menyerap XP tanpa trade hit atau pull.",
+          "Menaruh Observer Ward di tebing (cliff) yang langsung di-deward musuh dalam 30 detik.",
+          "Maju terlalu depan untuk memberi 1 spell lalu mati sebelum sempat menyelamatkan carry."
+        ]
+      }
+    };
+
+    function selectRole(pos) {
+      document.querySelectorAll('.role-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.pos) === pos));
+      const r = ROLES_DATA[pos];
+      document.getElementById('role-detail-card').innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <h2 class="section-title" style="color:${r.color}; margin-bottom:0;">${r.title}</h2>
+          <span class="badge badge-gold">Solo Queue Playbook</span>
+        </div>
+        <div class="box-inset" style="margin-bottom:12px; border-left:3px solid ${r.color};">
+          <strong style="font-size:0.76rem; color:var(--gold-light); text-transform:uppercase;">Tugas Inti &amp; Win Condition</strong>
+          <p style="font-size:0.82rem; color:var(--text-main); margin-top:3px;">${r.winCon}</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="box-inset">
+            <strong style="font-size:0.75rem; color:#6ee7b7;">EARLY GAME (0–10m)</strong>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">${r.early}</p>
+          </div>
+          <div class="box-inset">
+            <strong style="font-size:0.75rem; color:#fcd34d;">MID GAME (10–25m)</strong>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">${r.mid}</p>
+          </div>
+          <div class="box-inset">
+            <strong style="font-size:0.75rem; color:#fca5a5;">LATE GAME (25m+)</strong>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">${r.late}</p>
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <strong style="font-size:0.75rem; color:var(--gold-light); text-transform:uppercase;">Item Inti &amp; Situasional Wajib Hafal</strong>
+          <div class="item-chip-list">
+            ${r.items.map(it => `<span class="item-chip">${itemImg(it.s, it.n, 24)}<span>${it.n}</span></span>`).join('')}
+          </div>
+        </div>
+
+        <div class="box-inset" style="border-color:rgba(225,75,60,0.4); background:rgba(225,75,60,0.06);">
+          <strong style="font-size:0.76rem; color:#fca5a5; text-transform:uppercase;">⚠️ 3 Kesalahan Paling Sering di Solo Queue</strong>
+          <ul style="margin:6px 0 0 18px; font-size:0.79rem; color:var(--text-main); display:flex; flex-direction:column; gap:4px;">
+            ${r.mistakes.map(m => `<li>${m}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    const TIMINGS = [
+      { cat:"rune", name:"Bounty Runes", time:"Setiap 3:00 (0:00, 3:00, 6:00...)", action:"Support ambil untuk gold seluruh tim; jangan sampai dicuri gratis." },
+      { cat:"rune", name:"Healing Lotus", time:"Setiap 3:00 (3:00, 6:00, 9:00...)", action:"Push wave di menit 2:45 agar unggul posisi merebut Lotus di kolam pinggir." },
+      { cat:"rune", name:"Power Runes", time:"Setiap 2:00 mulai 6:00", action:"Pos 4 bantu Mid mengamankan rune menit 6 & 8 untuk memicu gank pertama." },
+      { cat:"rune", name:"Wisdom Shrine / Rune", time:"Setiap 7:00 (7:00, 14:00, 21:00...)", action:"Kunci level 6 Support! Mulailah bergerak di menit 6:40 untuk mengamankan atau mencuri." },
+      { cat:"neutral", name:"Siklus Siang / Malam", time:"Setiap 5:00", action:"Vision menyempit saat malam (5:00, 15:00)—waktu terbaik untuk Smoke gank." },
+      { cat:"neutral", name:"Neutral Item Tiers", time:"T1: 5m • T2: 15m • T3: 25m • T4: 35m • T5: 60m", action:"Segera craft/upgrade Neutral Item & pilih enchantment yang sesuai kebutuhan defensif/DPS." },
+      { cat:"boss", name:"Tormentor", time:"20:00 (Respawn 10m)", action:"Ambil bersama tim setelah menang war untuk Aghanim's Shard gratis bagi networth terendah." },
+      { cat:"boss", name:"Roshan & Aegis", time:"Respawn 8–11m • Aegis 5m", action:"Catat waktu mati Roshan di chat! Wajib ambil Aegis sebelum memaksa naik High Ground." },
+      { cat:"boss", name:"Disiplin Buyback", time:"Mulai menit 30+", action:"Core WAJIB menyimpan gold Buyback sebelum fight besar atau defense High Ground." }
+    ];
+
+    function filterTiming(cat, btn) {
+      if (btn) {
+        document.querySelectorAll('#timing-pills .fpill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const list = TIMINGS.filter(t => cat === 'ALL' || t.cat === cat);
+      document.getElementById('timing-tbody').innerHTML = list.map(t => `
+        <tr>
+          <td><strong style="color:var(--gold-light);">${t.name}</strong></td>
+          <td><span class="badge badge-blue">${t.time}</span></td>
+          <td style="color:var(--text-muted);">${t.action}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. TAB 3: DOSSIER BEX & BOGG
+    // =========================================================================
+    function renderBexTab() {
+      document.getElementById('bex-emblem-slot').innerHTML = renderBexEmblem();
+
+      const bexItems = [
+        { n:"Arcane Boots", s:"arcane_boots", tag:"Early" },
+        { n:"Magic Wand", s:"magic_wand", tag:"Early" },
+        { n:"Aghanim's Shard (15/20)", s:"aghanims_shard", tag:"Core", gold:true },
+        { n:"Blink Dagger (13/20)", s:"blink", tag:"Core", gold:true },
+        { n:"Aghanim's Scepter", s:"ultimate_scepter", tag:"Next" },
+        { n:"Rod of Atos / Gleipnir", s:"gungir", tag:"Next" },
+        { n:"Shiva's Guard", s:"shivas_guard", tag:"Next" },
+        { n:"Black King Bar", s:"black_king_bar", tag:"Sit." },
+        { n:"Glimmer Cape", s:"glimmer_cape", tag:"Sit." },
+        { n:"Force Staff", s:"force_staff", tag:"Sit." }
+      ];
+      document.getElementById('bex-items-wrap').innerHTML = bexItems.map(it => `
+        <span class="item-chip" style="${it.gold ? 'border-color:var(--gold);' : ''}">
+          ${itemImg(it.s, it.n, 24, !!it.gold)}
+          <span><strong>${it.n}</strong> <small style="color:var(--text-dim);">(${it.tag})</small></span>
+        </span>
+      `).join('');
+
+      const counters = [
+        { n:"Abaddon", s:"abaddon", wr:"39.9%", note:"Strong Dispel • 56% overall" },
+        { n:"Riki", s:"riki", wr:"41.3%", note:"Smoke Screen cancel Shriek" },
+        { n:"Bloodseeker", s:"bloodseeker", wr:"42.2%", note:"Rupture hukum Howling Mass" },
+        { n:"Grimstroke", s:"grimstroke", wr:"42.3%", note:"Silence & counter-init" },
+        { n:"Sand King", s:"sand_king", wr:"42.4%", note:"Stun cepat & AoE Horrors" },
+        { n:"Nyx Assassin", s:"nyx_assassin", wr:"42.5%", note:"Carapace & burst INT" },
+        { n:"Dazzle", s:"dazzle", wr:"42.8%", note:"Shallow Grave anti-burst" },
+        { n:"Shadow Shaman", s:"shadow_shaman", wr:"42.8%", note:"Hex & Shackle lock" },
+        { n:"Legion Commander", s:"legion_commander", wr:"42.9%", note:"Press the Attack Dispel" },
+        { n:"Weaver", s:"weaver", wr:"43.1%", note:"Time Lapse & mobilitas" }
+      ];
+      document.getElementById('bex-counter-grid').innerHTML = counters.map(c => `
+        <div class="counter-card">
+          ${heroImg(c.s, c.n)}
+          <div style="min-width:0;">
+            <div style="font-size:0.82rem; font-weight:700; color:#fff;">${c.n}</div>
+            <div style="font-size:0.72rem; font-weight:800; color:#6ee7b7;">WR Bex: ${c.wr}</div>
+            <div style="font-size:0.68rem; color:var(--text-muted);">${c.note}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. TAB 4: SITUATIONAL COUNTER ITEM MATRIX
+    // =========================================================================
+    const COUNTER_MATRIX = [
+      { id:"madness", cat:"Bex & Bogg", title:"Lawan Bex & Bogg / Madness",
+        items:[{n:"Black King Bar",s:"black_king_bar"},{n:"Lotus Orb",s:"lotus_orb"},{n:"Manta Style",s:"manta"},{n:"Eul's Scepter",s:"cyclone"},{n:"Orchid / Hex",s:"orchid"}],
+        tip:"Tekan BKB SEBELUM mencapai 100 Madness. Gunakan Orchid/Eul's/Stun untuk membatalkan 4 detik channeling Shriek.",
+        mistake:"Menekan BKB terlambat setelah sudah terkena status Mad." },
+      { id:"heal", cat:"Heal / Regen", title:"Heal / Regen / Lifesteal Deras",
+        items:[{n:"Spirit Vessel",s:"spirit_vessel"},{n:"Shiva's Guard",s:"shivas_guard"},{n:"Eye of Skadi",s:"skadi"}],
+        tip:"Pos 4/3 wajib cicil Spirit Vessel sejak menit 12–15; core beli Skadi/Shiva's sebelum late game.",
+        mistake:"Menunggu menit 35 baru beli anti-heal saat Necrophos/Huskar/Alchemist sudah snowball." },
+      { id:"evasion", cat:"Evasion", title:"Evasion / Miss Tinggi",
+        items:[{n:"Monkey King Bar",s:"monkey_king_bar"},{n:"Bloodthorn",s:"bloodthorn"},{n:"Silver Edge",s:"silver_edge"}],
+        tip:"Cek inventory musuh (Talisman of Evasion/Butterfly) agar MKB selesai tepat waktu.",
+        mistake:"Beli Daedalus padahal 35–50% serangan meleset terus." },
+      { id:"passive", cat:"Pasif Kuat", title:"Pasif Kuat / Tanky Passive",
+        items:[{n:"Silver Edge",s:"silver_edge"}],
+        tip:"Gunakan efek Break ke Bristleback, Spectre, PA, atau Tidehunter sebelum seluruh tim membuang spell.",
+        mistake:"Memukul target dari belakang tanpa Break atau lupa pakai Dust saat musuh punya Shadow Blade." },
+      { id:"save", cat:"Support Save", title:"Support Save / Buff (Glimmer, Force, Ghost, Aeon, Eul's)",
+        items:[{n:"Nullifier",s:"nullifier"}],
+        tip:"Wajib di Pos 1/2 late game! Terus-menerus men-dispel Glimmer, Ghost Scepter, Eul's, Wind Waker, & Aeon Disk.",
+        mistake:"Mengeluh support musuh tidak bisa mati tapi tetap beli item damage mentah tanpa Nullifier." },
+      { id:"magic", cat:"Magic Burst", title:"Magic Burst / Heavy Disable",
+        items:[{n:"Black King Bar",s:"black_king_bar"},{n:"Pipe of Insight",s:"pipe"},{n:"Glimmer Cape",s:"glimmer_cape"},{n:"Eternal Shroud",s:"eternal_shroud"},{n:"Lotus Orb",s:"lotus_orb"}],
+        tip:"Pos 3 buat Pipe sebelum fight besar menit 20; core wajib BKB sebagai item ke-2 atau ke-3.",
+        mistake:"Berharap bisa menghindar semua stun tanpa BKB di teamfight 5v5." },
+      { id:"phys", cat:"Physical Burst", title:"Physical Burst / Minus Armor",
+        items:[{n:"Assault Cuirass",s:"assault"},{n:"Shiva's Guard",s:"shivas_guard"},{n:"Crimson Guard",s:"crimson_guard"},{n:"Ghost Scepter",s:"ghost"},{n:"Heaven's Halberd",s:"heavens_halberd"}],
+        tip:"Support wajib Ghost Scepter lawan PA/Sniper/TA; Offlaner bawa Crimson/AC untuk melindungi seluruh tim.",
+        mistake:"Support menumpuk HP mentah tanpa Armor atau Ghost Scepter." },
+      { id:"illusion", cat:"Illusion / Zoo", title:"Illusions / Zoo Summons",
+        items:[{n:"Mjollnir",s:"mjollnir"},{n:"Battle Fury",s:"bfury"},{n:"Shiva's Guard",s:"shivas_guard"},{n:"Crimson Guard",s:"crimson_guard"},{n:"Radiance",s:"radiance"}],
+        tip:"Pasang aktif Mjollnir ke frontliner; Crimson Guard mematikan damage summon zoo di menit 15–25.",
+        mistake:"Fokus single-target tanpa AoE clear melawan Phantom Lancer, Naga, atau Broodmother." },
+      { id:"lock", cat:"Single-Target Lock", title:"Single-Target Lock / Blink Initiator",
+        items:[{n:"Linken's Sphere",s:"sphere"},{n:"Lotus Orb",s:"lotus_orb"},{n:"Aeon Disk",s:"aeon_disk"},{n:"Force Staff",s:"force_staff"}],
+        tip:"Linken's untuk mencegah Duel/Doom/Lasso instan; Aeon Disk untuk support yang selalu diincar duluan.",
+        mistake:"Beli Linken's padahal musuh punya banyak spell murah untuk memecahkannya dengan mudah." }
+    ];
+
+    let activeCounterCat = 'ALL';
+    function renderCounterMatrix() {
+      const pillsEl = document.getElementById('counter-pills');
+      const cats = ['ALL', ...COUNTER_MATRIX.map(c => c.cat)];
+      pillsEl.innerHTML = cats.map(c => `
+        <button class="fpill ${activeCounterCat === c ? 'active' : ''}" onclick="setCounterCat('${esc(c)}')">${c === 'ALL' ? 'Semua Kategori' : c}</button>
+      `).join('');
+
+      const list = COUNTER_MATRIX.filter(m => activeCounterCat === 'ALL' || m.cat === activeCounterCat);
+      document.getElementById('counter-matrix-grid').innerHTML = list.map(m => `
+        <article class="matrix-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <h3 style="font-size:0.95rem; color:var(--gold-light);">${m.title}</h3>
+            <span class="badge badge-crimson">${m.cat}</span>
+          </div>
+          <div class="item-chip-list">
+            ${m.items.map(it => `<span class="item-chip">${itemImg(it.s, it.n, 24, true)}<span>${it.n}</span></span>`).join('')}
+          </div>
+          <div class="box-inset" style="font-size:0.78rem;">
+            <strong style="color:#6ee7b7;">✓ Timing &amp; Pakai:</strong> <span style="color:var(--text-main);">${m.tip}</span>
+          </div>
+          <div class="box-inset" style="font-size:0.76rem; border-color:rgba(225,75,60,0.38);">
+            <strong style="color:#fca5a5;">✕ Hindari:</strong> <span style="color:var(--text-muted);">${m.mistake}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+    function setCounterCat(c) { activeCounterCat = c; renderCounterMatrix(); }
+
+    // =========================================================================
+    // 7. TAB 5: RANKED SESSION & MMR TRACKER (localStorage)
+    // =========================================================================
+    const KEY_TRK = 'dota2_ranked_tracker_742a_v1';
+    const CHECKLIST_ITEMS = [
+      { id:"pool", text:"Fokus Hero Pool sempit (3–5 hero andalan di role utama)" },
+      { id:"mute", text:"Siap mute cepat pemain toxic tanpa berdebat di chat" },
+      { id:"tilt", text:"Kondisi mental segar — tidak sedang rage-queue" },
+      { id:"tokens", text:"Cek Role Queue Tokens & pemanasan 5 menit di Demo Hero" },
+      { id:"exploit", text:"Ingat aturan keamanan: jangan sentuh item duplikat / exploit" }
+    ];
+
+    let trkState = (() => {
+      try {
+        const raw = localStorage.getItem(KEY_TRK);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return { startMMR: 3000, matches: [], checklist: {} };
+    })();
+
+    function saveTrk() {
+      localStorage.setItem(KEY_TRK, JSON.stringify(trkState));
+      renderTracker();
+    }
+
+    function syncDefaultDelta() {
+      const res = document.getElementById('m-result').value;
+      document.getElementById('m-delta').value = res === 'WIN' ? '25' : '-25';
+    }
+
+    function updateStartMMR() {
+      const v = parseInt(document.getElementById('start-mmr-input').value, 10);
+      if (!isNaN(v) && v >= 0) {
+        trkState.startMMR = v;
+        saveTrk();
+        showToast(`✓ Starting MMR diset ke ${v}`);
+      }
+    }
+
+    function addMatch(e) {
+      e.preventDefault();
+      const result = document.getElementById('m-result').value;
+      const delta = parseInt(document.getElementById('m-delta').value, 10);
+      const role = document.getElementById('m-role').value;
+      const hero = document.getElementById('m-hero').value.trim();
+      const note = document.getElementById('m-note').value.trim();
+      if (!hero || !note) return;
+
+      trkState.matches.unshift({
+        id: Date.now(),
+        result,
+        delta,
+        role,
+        hero,
+        note,
+        time: new Date().toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' })
+      });
+      document.getElementById('m-hero').value = '';
+      document.getElementById('m-note').value = '';
+      saveTrk();
+      showToast(`✓ Match ${hero} (${delta > 0 ? '+' : ''}${delta} MMR) dicatat!`);
+    }
+
+    function deleteMatch(id) {
+      trkState.matches = trkState.matches.filter(m => m.id !== id);
+      saveTrk();
+    }
+
+    function toggleChecklist(id) {
+      trkState.checklist[id] = !trkState.checklist[id];
+      saveTrk();
+    }
+
+    function exportJSON() {
+      const ta = document.createElement('textarea');
+      ta.value = JSON.stringify(trkState, null, 2);
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('✓ JSON Tracker disalin ke clipboard!'); }
+      catch { showToast('Gagal menyalin JSON.'); }
+      document.body.removeChild(ta);
+    }
+
+    let resetTrkTimer = null;
+    function handleResetTracker() {
+      const btn = document.getElementById('btn-reset-trk');
+      if (!btn.classList.contains('confirming')) {
+        btn.classList.add('confirming');
+        btn.textContent = 'Yakin Reset?';
+        clearTimeout(resetTrkTimer);
+        resetTrkTimer = setTimeout(() => {
+          btn.classList.remove('confirming');
+          btn.textContent = '↺ Reset Data';
+        }, 3500);
+        return;
+      }
+      clearTimeout(resetTrkTimer);
+      btn.classList.remove('confirming');
+      btn.textContent = '↺ Reset Data';
+      trkState = { startMMR: trkState.startMMR, matches: [], checklist: {} };
+      saveTrk();
+      showToast('↺ Riwayat sesi direset.');
+    }
+
+    function renderTracker() {
+      const ms = trkState.matches;
+      const net = ms.reduce((acc, m) => acc + m.delta, 0);
+      const curr = trkState.startMMR + net;
+      const wins = ms.filter(m => m.result === 'WIN').length;
+      const losses = ms.length - wins;
+      const wr = ms.length ? Math.round((wins / ms.length) * 100) : 0;
+
+      // Update Header Mini-Stats
+      document.getElementById('hdr-mmr').textContent = curr;
+      document.getElementById('hdr-wl').textContent = `${wins}W - ${losses}L`;
+
+      // Update Dashboard Cards
+      document.getElementById('trk-current-mmr').textContent = curr;
+      document.getElementById('start-mmr-input').value = trkState.startMMR;
+      const netEl = document.getElementById('trk-net-mmr');
+      netEl.textContent = `${net > 0 ? '+' : ''}${net}`;
+      netEl.style.color = net > 0 ? '#6ee7b7' : net < 0 ? '#fca5a5' : '#fff';
+      document.getElementById('trk-wl-sub').textContent = `${wins} Menang • ${losses} Kalah`;
+      document.getElementById('trk-wr').textContent = `${wr}%`;
+      document.getElementById('trk-total-games').textContent = `${ms.length} Total Match`;
+
+      // Anti-Tilt Alert (last 2 consecutive losses)
+      const tilt = ms.length >= 2 && ms[0].result === 'LOSS' && ms[1].result === 'LOSS';
+      document.getElementById('tilt-banner').classList.toggle('show', tilt);
+
+      // Role Breakdown
+      const byRole = {};
+      ms.forEach(m => {
+        if (!byRole[m.role]) byRole[m.role] = { w:0, t:0 };
+        byRole[m.role].t++;
+        if (m.result === 'WIN') byRole[m.role].w++;
+      });
+      const rKeys = Object.keys(byRole);
+      document.getElementById('trk-role-breakdown').innerHTML = rKeys.length
+        ? rKeys.map(rk => `<div><strong>${rk}:</strong> ${Math.round((byRole[rk].w / byRole[rk].t) * 100)}% (${byRole[rk].w}W-${byRole[rk].t - byRole[rk].w}L)</div>`).join('')
+        : 'Belum ada data match.';
+
+      // Checklist
+      document.getElementById('checklist-wrap').innerHTML = CHECKLIST_ITEMS.map(it => {
+        const chk = !!trkState.checklist[it.id];
+        return `
+          <div class="checklist-item ${chk ? 'checked' : ''}" onclick="toggleChecklist('${it.id}')">
+            <div class="chk-box">${chk ? '✓' : ''}</div>
+            <span>${it.text}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Match List
+      document.getElementById('match-list').innerHTML = ms.length
+        ? ms.map(m => `
+            <div class="match-row ${m.result === 'LOSS' ? 'loss' : ''}">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <span class="badge ${m.result === 'WIN' ? 'badge-green' : 'badge-crimson'}">${m.result} ${m.delta > 0 ? '+' : ''}${m.delta}</span>
+                <span class="badge badge-gold">${m.role}</span>
+                <strong style="color:#fff;">${m.hero}</strong>
+                <span style="color:var(--text-muted);">— ${m.note}</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-size:0.72rem; color:var(--text-dim);">${m.time}</span>
+                <button class="btn" style="padding:3px 8px; font-size:0.7rem;" onclick="deleteMatch(${m.id})" title="Hapus">✕</button>
+              </div>
+            </div>
+          `).join('')
+        : `<p style="font-size:0.8rem; color:var(--text-dim);">Belum ada match yang dicatat. Mulai log hasil ranked pertama lu di form atas!</p>`;
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    renderTab1();
+    selectRole(1);
+    filterTiming('ALL');
+    renderBexTab();
+    renderCounterMatrix();
+    renderTracker();
+  </script>
+</body>
+</html>

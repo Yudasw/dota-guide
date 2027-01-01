@@ -1,0 +1,2908 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan 31 Hero Midway of Madness — Puppet King &amp; Insanity (Patch 7.42a · Build 7035)</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS — DOTA 2 DARK CARNIVAL (OBSIDIAN & WARM BRASS)
+    ========================================================================== */
+    :root {
+      --bg-obsidian: #0b0d14;
+      --bg-surface: #131722;
+      --bg-elevated: #1b2131;
+      --bg-input: #0e111a;
+      --border-card: #242b3d;
+      --border-brass: rgba(212, 163, 83, 0.36);
+      --border-brass-strong: rgba(212, 163, 83, 0.78);
+      --gold: #d4a353;
+      --gold-light: #f3d285;
+      --text-main: #edf1f7;
+      --text-muted: #9aa5b8;
+      --text-dim: #6c778c;
+
+      /* Role Color Coding */
+      --carry: #ef4444;
+      --carry-bg: rgba(239, 68, 68, 0.14);
+      --carry-border: rgba(239, 68, 68, 0.48);
+
+      --tank: #f59e0b;
+      --tank-bg: rgba(245, 158, 11, 0.14);
+      --tank-border: rgba(245, 158, 11, 0.48);
+
+      --support: #10b981;
+      --support-bg: rgba(16, 185, 129, 0.14);
+      --support-border: rgba(16, 185, 129, 0.48);
+
+      --caster: #a855f7;
+      --caster-bg: rgba(168, 85, 247, 0.15);
+      --caster-border: rgba(168, 85, 247, 0.48);
+
+      --danger: #f43f5e;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-display: Georgia, "Times New Roman", Cambria, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(168, 85, 247, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 4%, rgba(239, 68, 68, 0.09), transparent 34%),
+        radial-gradient(circle at 50% 100%, rgba(212, 163, 83, 0.07), transparent 45%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-obsidian); }
+    ::-webkit-scrollbar-thumb { background: #293142; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* =========================================================================
+       ICON & PORTRAIT WRAPPERS (OFFICIAL VALVE CDN + OCTAGONAL SOUVENIR FRAME)
+    ========================================================================== */
+    .hero-portrait-wrap {
+      width: 68px;
+      height: 39px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-brass);
+      background: var(--bg-input);
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    }
+    .hero-portrait-wrap.lg {
+      width: 96px;
+      height: 55px;
+      border-radius: 9px;
+      border-width: 2px;
+    }
+    .hero-portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dota-item-icon {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1.5px solid #334155;
+      background: #0d1018;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .dota-item-icon.antique {
+      border-color: var(--gold);
+      box-shadow: 0 0 10px rgba(212, 163, 83, 0.22);
+    }
+    .dota-item-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Octagonal Dark Carnival Brass Frame for Souvenirs */
+    .souv-frame {
+      position: relative;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f3d285, #b07d2b);
+      clip-path: polygon(28% 0%, 72% 0%, 100% 28%, 100% 72%, 72% 100%, 28% 100%, 0% 72%, 0% 28%);
+      padding: 2px;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+    }
+    .souv-frame.danger {
+      background: linear-gradient(135deg, #fb7185, #be123c);
+    }
+    .souv-frame-inner {
+      width: 100%;
+      height: 100%;
+      background: #14101c;
+      clip-path: polygon(28% 0%, 72% 0%, 100% 28%, 100% 72%, 72% 100%, 28% 100%, 0% 72%, 0% 28%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .souv-frame-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* =========================================================================
+       STICKY HEADER & PROGRESS TRACKER
+    ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 13, 20, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-brass);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.52);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold), #7c3aed);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .brand-emblem-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+      background: var(--bg-obsidian);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--gold-light);
+    }
+    .badge-patch {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(212, 163, 83, 0.16);
+      color: var(--gold-light);
+      border: 1px solid var(--border-brass);
+    }
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .progress-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .progress-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 6px 12px;
+      min-width: 185px;
+    }
+    .progress-pill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .progress-pill-label { color: var(--text-muted); }
+    .progress-pill-val { color: var(--gold-light); font-weight: 700; }
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--bg-obsidian);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.28s ease;
+      background: linear-gradient(90deg, var(--carry), var(--gold), var(--support));
+    }
+
+    .btn-mini {
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-card);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s;
+    }
+    .btn-mini:hover { border-color: var(--gold); color: var(--gold-light); }
+    .btn-mini.danger:hover { border-color: var(--danger); color: #fda4af; }
+    .btn-mini.confirming {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: var(--danger);
+      color: #fecdd3;
+    }
+
+    /* 5 Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 10px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .tab-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-brass);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .tab-btn.active {
+      background: rgba(212, 163, 83, 0.16);
+      color: var(--gold-light);
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(212, 163, 83, 0.15);
+    }
+
+    /* =========================================================================
+       COMMON LAYOUT, BADGES & TOOLBAR
+    ========================================================================== */
+    main { flex: 1; padding: 20px 0 44px; }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+    .card-brass { border-color: var(--border-brass); }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+    .section-sub { font-size: 0.82rem; color: var(--text-muted); }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .role-carry   { background: var(--carry-bg); color: #fca5a5; border: 1px solid var(--carry-border); }
+    .role-tank    { background: var(--tank-bg); color: #fcd34d; border: 1px solid var(--tank-border); }
+    .role-support { background: var(--support-bg); color: #6ee7b7; border: 1px solid var(--support-border); }
+    .role-caster  { background: var(--caster-bg); color: #d8b4fe; border: 1px solid var(--caster-border); }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      min-width: 34px;
+      flex-shrink: 0;
+    }
+    .tier-Splus { background: rgba(245, 158, 11, 0.22); color: #fde047; border: 1px solid rgba(245, 158, 11, 0.6); }
+    .tier-S     { background: rgba(168, 85, 247, 0.22); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.55); }
+    .tier-A     { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.48); }
+    .tier-B     { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .tier-C     { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.38); }
+
+    .pill-lv1 {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.63rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(212, 163, 83, 0.24);
+      color: #fde68a;
+      border: 1px solid var(--gold);
+    }
+    .pill-prio {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.63rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+    }
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(212, 163, 83, 0.22);
+      color: var(--gold-light);
+      border: 1px solid var(--border-brass);
+    }
+
+    .toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .search-input, .select-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      color: var(--text-main);
+      padding: 10px 14px 10px 36px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .select-input { width: auto; padding: 10px 14px; cursor: pointer; }
+    .search-input:focus, .select-input:focus { border-color: var(--gold); }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pill-label {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+    .filter-pill {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+      font-family: inherit;
+    }
+    .filter-pill:hover { color: var(--text-main); border-color: var(--border-brass); }
+    .filter-pill.active {
+      background: rgba(212, 163, 83, 0.2);
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+
+    /* =========================================================================
+       TAB 1: 31 HEROES GRID
+    ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .hero-card.accent-carry::before   { background: var(--carry); }
+    .hero-card.accent-tank::before    { background: var(--tank); }
+    .hero-card.accent-support::before { background: var(--support); }
+    .hero-card.accent-caster::before  { background: var(--caster); }
+
+    .hero-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-brass-strong);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+    }
+    .hero-card.is-done {
+      border-color: rgba(16, 185, 129, 0.52);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.06), var(--bg-surface) 48%);
+    }
+    .hero-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero-card-id {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .hero-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hero-summary {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.44;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .mini-icons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .mini-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: 7px;
+      padding: 3px 7px 3px 4px;
+      font-size: 0.68rem;
+      color: var(--text-main);
+      max-width: 145px;
+    }
+    .mini-chip.souv { border-color: rgba(212, 163, 83, 0.35); color: var(--gold-light); }
+    .mini-chip.backup { border-color: rgba(16, 185, 129, 0.35); color: #a7f3d0; }
+    .mini-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .hero-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-card);
+      font-size: 0.74rem;
+    }
+    .card-link-hint { color: var(--gold); font-weight: 600; }
+    .btn-check {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .btn-check:hover { border-color: var(--gold); color: var(--text-main); }
+    .btn-check.done {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.58);
+    }
+
+    /* =========================================================================
+       TAB 2: SHARED SOUVENIR FALLBACK
+    ========================================================================== */
+    .top5-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 12px;
+      margin: 14px 0 22px;
+    }
+    .top5-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-brass);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .top5-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .role-fallback-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .role-fb-col {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .role-fb-col.carry   { border-top: 3px solid var(--carry); }
+    .role-fb-col.tank    { border-top: 3px solid var(--tank); }
+    .role-fb-col.support { border-top: 3px solid var(--support); }
+    .role-fb-col.caster  { border-top: 3px solid var(--caster); }
+
+    .fb-item-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .warn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .warn-box {
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.78rem;
+      color: #fecdd3;
+    }
+    .warn-box.neutral {
+      background: rgba(212, 163, 83, 0.08);
+      border-color: var(--border-brass);
+      color: var(--text-main);
+    }
+
+    /* =========================================================================
+       TAB 3: ANTIQUES & PARTY SPLIT
+    ========================================================================== */
+    .antique-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .antique-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .recipe-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .comp-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .comp-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: 6px;
+      padding: 2px 7px 2px 3px;
+      font-size: 0.7rem;
+      color: var(--text-main);
+    }
+
+    .party-split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .split-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .split-card:hover { border-color: var(--border-brass); }
+    .split-card.checked {
+      border-color: var(--support);
+      background: rgba(16, 185, 129, 0.09);
+    }
+    .split-checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .split-card.checked .split-checkbox {
+      background: var(--support);
+      border-color: var(--support);
+      color: #052017;
+    }
+
+    /* =========================================================================
+       TAB 4: PANDUAN 4 ROLE & TAB 5: BOSS COGLIACCI
+    ========================================================================== */
+    .role-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .hero-jump-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hero-jump-btn {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .hero-jump-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .phase-item {
+      background: var(--bg-input);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .phase-item.p1 { border-left-color: var(--support); }
+    .phase-item.p2 { border-left-color: var(--tank); }
+    .phase-item.p3 { border-left-color: var(--carry); }
+    .phase-item.p4 { border-left-color: var(--caster); }
+    .arena-wrap {
+      background: var(--bg-input);
+      border: 1px solid var(--border-brass);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       HERO DETAIL MODAL
+    ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 7, 11, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-dialog {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-brass-strong);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 900px;
+      max-height: 91vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 16px 20px;
+      background: linear-gradient(90deg, var(--bg-obsidian), var(--bg-surface));
+      border-bottom: 1px solid var(--border-card);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .modal-footer {
+      padding: 14px 20px;
+      background: var(--bg-obsidian);
+      border-top: 1px solid var(--border-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn-close {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border-card);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-close:hover { color: #fff; border-color: var(--danger); }
+
+    .modal-section-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .analysis-box {
+      background: rgba(212, 163, 83, 0.07);
+      border: 1px solid var(--border-brass);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.81rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+    .backup-highlight-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(212, 163, 83, 0.06));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+    }
+    .backup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 9px;
+      margin-top: 8px;
+    }
+    .souv-card-mini {
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .souv-card-mini.excl { border-color: rgba(212, 163, 83, 0.42); }
+    .antique-detail-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border-brass);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .regular-items-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .regular-chip {
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 220px;
+    }
+    .regular-chip.wajib {
+      border-color: rgba(244, 63, 94, 0.52);
+      background: rgba(244, 63, 94, 0.08);
+    }
+    .shared-chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .shared-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-card);
+      border-radius: 7px;
+      padding: 3px 8px 3px 4px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background: rgba(212, 163, 83, 0.22);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary:hover { background: rgba(212, 163, 83, 0.34); }
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      display: none;
+    }
+    .toast.show { display: block; animation: fadeIn 0.2s ease; }
+
+    footer {
+      border-top: 1px solid var(--border-card);
+      background: rgba(11, 13, 20, 0.94);
+      padding: 16px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 640px) {
+      .brand-title { font-size: 0.96rem; }
+      .progress-pill { flex: 1; min-width: 155px; }
+      .antique-detail-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       STICKY HEADER
+  ========================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-emblem"><div class="brand-emblem-inner">🎪</div></div>
+          <div>
+            <div class="brand-title-row">
+              <h1 class="brand-title">MIDWAY OF MADNESS — PANDUAN 31 HERO</h1>
+              <span class="badge-patch">Patch 7.42a · Build 7035</span>
+            </div>
+            <p class="brand-sub">Official Valve CDN Icons + Auto SVG Fallback • Objektif Sesuai Role • Shared Souvenir Backup</p>
+          </div>
+        </div>
+
+        <div class="progress-cluster">
+          <div class="progress-pill">
+            <div class="progress-pill-top">
+              <span class="progress-pill-label">🐉 Cosmic Baby Roshan</span>
+              <span id="hdr-hero-count" class="progress-pill-val">1 / 31</span>
+            </div>
+            <div class="progress-track">
+              <div id="hdr-hero-bar" class="progress-fill" style="width: 3%"></div>
+            </div>
+          </div>
+          <button class="btn-mini" onclick="exportProgress()" title="Salin progress ke clipboard">📋 Export</button>
+          <button id="btn-reset-progress" class="btn-mini danger" onclick="handleResetProgress()" title="Reset progress (Sniper tetap tercentang)">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- 5 Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="heroes" onclick="switchTab('heroes')">⚔️ 31 Hero &amp; Build</button>
+        <button class="tab-btn" data-tab="fallback" onclick="switchTab('fallback')">🎭 Shared Souvenir Fallback</button>
+        <button class="tab-btn" data-tab="antiques" onclick="switchTab('antiques')">📜 Resep Antiques</button>
+        <button class="tab-btn" data-tab="roles" onclick="switchTab('roles')">🛡️ Panduan 4 Role</button>
+        <button class="tab-btn" data-tab="boss" onclick="switchTab('boss')">🤡 Bos Cogliacci &amp; Upgrade</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =======================================================================
+         TAB 1: 31 HERO & BUILD
+    ======================================================================== -->
+    <section id="panel-heroes" class="tab-panel active">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input id="hero-search" class="search-input" type="text" placeholder="Cari hero, souvenir exclusive/shared (misal: Drum Magazine, Veil of Avernus, Phoenix Ash), atau antique..." />
+          </div>
+          <select id="status-filter" class="select-input">
+            <option value="ALL">Status: Semua</option>
+            <option value="TODO">Belum Tamat</option>
+            <option value="DONE">Sudah Tamat</option>
+          </select>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="pill-group" id="role-pills">
+            <span class="pill-label">Role:</span>
+            <button class="filter-pill active" data-role="ALL">Semua (31)</button>
+            <button class="filter-pill" data-role="carry">🔴 Carry</button>
+            <button class="filter-pill" data-role="tank">🟠 Tank / Frontliner</button>
+            <button class="filter-pill" data-role="support">🟢 Support / Saver</button>
+            <button class="filter-pill" data-role="caster">🟣 Caster / Utility</button>
+          </div>
+          <div class="pill-group" id="tier-pills">
+            <span class="pill-label">Tier:</span>
+            <button class="filter-pill active" data-tier="ALL">Semua</button>
+            <button class="filter-pill" data-tier="S+">S+</button>
+            <button class="filter-pill" data-tier="S">S</button>
+            <button class="filter-pill" data-tier="A">A</button>
+            <button class="filter-pill" data-tier="B">B / B+</button>
+            <button class="filter-pill" data-tier="C">C+</button>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.75rem; color:var(--text-muted);">
+          <span id="hero-count-label">Menampilkan 31 dari 31 hero</span>
+          <span>💡 Bingkai <strong>kotak</strong> = Item/Antique • Bingkai <strong>oktagon emas</strong> = Souvenir (Klik kartu untuk Backup Shared Souvenir)</span>
+        </div>
+      </div>
+
+      <div id="hero-grid" class="hero-grid"></div>
+      <div id="hero-empty" class="card" style="display:none; text-align:center; padding:36px;">
+        <p style="font-size:1.8rem; margin-bottom:6px;">🎭</p>
+        <p style="font-weight:700;">Hero tidak ditemukan</p>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Coba reset filter Role, Tier, atau kata kunci pencarian.</p>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: SHARED SOUVENIR FALLBACK ("KALAU EXCLUSIVE JELEK")
+    ======================================================================== -->
+    <section id="panel-fallback" class="tab-panel">
+      <div class="card card-brass" style="margin-bottom:18px;">
+        <h2 class="section-title">🆘 Panduan Shared &amp; Flex Souvenir ("Kalau Exclusive Jelek")</h2>
+        <p class="section-sub">
+          Di Puppet King &amp; Insanity, roll Hero-Only Souvenir sering tidak sesuai harapan. Jangan panik—langsung ambil salah satu dari <strong>Top-5 Universal Fallback</strong> atau prioritas sesuai <strong>Role</strong> di bawah ini (semua berdasarkan data file game Build 7035).
+        </p>
+
+        <div class="top5-grid" id="top5-fallback-grid"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input id="fb-search" class="search-input" type="text" placeholder="Cari Shared/Flex Souvenir (misal: Veil, Phoenix, Gatling, Staff of the Scion, Old Pebble)..." />
+          </div>
+          <div class="pill-group" id="fb-role-pills">
+            <span class="pill-label">Filter Role:</span>
+            <button class="filter-pill active" data-fbrole="ALL">Semua Role</button>
+            <button class="filter-pill" data-fbrole="carry">🔴 Carry</button>
+            <button class="filter-pill" data-fbrole="tank">🟠 Tank</button>
+            <button class="filter-pill" data-fbrole="support">🟢 Support</button>
+            <button class="filter-pill" data-fbrole="caster">🟣 Caster</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="role-fallback-grid" class="role-fallback-grid"></div>
+
+      <div class="card" style="border-color: rgba(244,63,94,0.45);">
+        <h3 class="section-title" style="color:#fda4af;">⚠️ Peringatan: Trap, Attack-Type Gate, Activatable &amp; Disabled</h3>
+        <div class="warn-grid">
+          <div class="warn-box">
+            <strong>🚫 Trap / Low-Priority (Hindari!):</strong>
+            <ul style="margin:6px 0 0 16px; display:flex; flex-direction:column; gap:4px;">
+              <li><strong>Paragon's Hammer</strong> di ranged carry: mendorong teman setim sendiri &amp; merusak posisi saat lawan bos!</li>
+              <li><strong>Nightsilver Glaive</strong>: pantulan tidak memicu efek on-hit/crit.</li>
+              <li><strong>Razzil's Midas Tonic</strong>: hanya 2–5 gold per kill, kalah jauh dari DPS/survival souvenir lain.</li>
+            </ul>
+          </div>
+          <div class="warn-box neutral">
+            <strong>⚔️ Attack-Type Gate (Jangan Salah Ambil):</strong>
+            <ul style="margin:6px 0 0 16px; display:flex; flex-direction:column; gap:4px; color:var(--text-muted);">
+              <li><strong style="color:#fcd34d;">Melee-Only:</strong> <em>Admiral's Cutlass</em>, <em>Aziyog Scythe</em>, <em>Nishai Totem</em>.</li>
+              <li><strong style="color:#fca5a5;">Ranged-Only:</strong> <em>Side Gunner</em>.</li>
+            </ul>
+          </div>
+          <div class="warn-box neutral">
+            <strong>⚡ Activatable (Tombol Neutral) &amp; Disabled:</strong>
+            <ul style="margin:6px 0 0 16px; display:flex; flex-direction:column; gap:4px; color:var(--text-muted);">
+              <li><strong style="color:#7dd3fc;">Activatable:</strong> <em>Unicycle</em> (30 Flex, 200 magic dmg) &amp; <em>Loomkeeper's Chausses</em> (invis + max MS 4s, 9s CD).</li>
+              <li><strong style="color:#fda4af;">Disabled di file game:</strong> <em>Monkey's Paw</em> &amp; <em>Riftshadow Crystal</em> (tidak muncul di pool).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: RESEP ANTIQUES & PARTY SPLIT
+    ======================================================================== -->
+    <section id="panel-antiques" class="tab-panel">
+      <div class="card card-brass" style="margin-bottom:18px;">
+        <div class="toolbar-row">
+          <div>
+            <h2 class="section-title">⚠️ Live Party Item Split Checklist ("Cukup 1× Per Tim!")</h2>
+            <p class="section-sub">Centang saat teman random sudah membuat item aura/debuff ini supaya gold party tidak terbuang dobel.</p>
+          </div>
+          <button class="btn-secondary" onclick="resetPartySplit()">↺ Reset Checklist</button>
+        </div>
+        <div id="party-split-grid" class="party-split-grid"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input id="antique-search" class="search-input" type="text" placeholder="Cari Antique, komponen awal (Dragon Lance, Sange, Perseverance, Vambrace), atau efek..." />
+          </div>
+          <div class="pill-group" id="antique-role-pills">
+            <span class="pill-label">Role:</span>
+            <button class="filter-pill active" data-acat="ALL">Semua</button>
+            <button class="filter-pill" data-acat="carry">Carry</button>
+            <button class="filter-pill" data-acat="tank">Tank</button>
+            <button class="filter-pill" data-acat="support">Support</button>
+            <button class="filter-pill" data-acat="caster">Caster</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="antique-grid" class="antique-grid"></div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 4: PANDUAN 4 ROLE
+    ======================================================================== -->
+    <section id="panel-roles" class="tab-panel">
+      <div style="margin-bottom:14px;">
+        <h2 class="section-title">🛡️ Blueprint 4 Role (Puppet King &amp; Insanity)</h2>
+        <p class="section-sub">Setiap hero dinilai objektif sesuai peran aslinya di tim. Klik portrait/nama hero untuk membuka detail build &amp; souvenir-nya.</p>
+      </div>
+      <div id="role-matrix" class="role-matrix"></div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 5: BOS COGLIACCI & UPGRADE TREE
+    ======================================================================== -->
+    <section id="panel-boss" class="tab-panel">
+      <div class="two-col">
+        <div class="card card-brass">
+          <h2 class="section-title">🤡 Pola Serangan Cogliacci &amp; The Encore</h2>
+          <p class="section-sub" style="margin-bottom:14px;">Hafalkan urutan pola berdasarkan sisa HP bos agar tidak wipe saat fase roda.</p>
+
+          <div class="phase-item p1">
+            <div style="display:flex; justify-content:space-between; font-size:0.74rem; font-weight:800; color:#6ee7b7; margin-bottom:3px;">
+              <span>FASE 1 • HP &gt; 75%</span><span>Pembuka</span>
+            </div>
+            <p style="font-weight:700; font-size:0.9rem;">Spotlight ➔ Balls</p>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">Hindari sorotan lampu ungu, lalu cari celah aman di antara bola pantul.</p>
+          </div>
+
+          <div class="phase-item p2">
+            <div style="display:flex; justify-content:space-between; font-size:0.74rem; font-weight:800; color:#fcd34d; margin-bottom:3px;">
+              <span>FASE 1 • HP &lt; 75%</span><span>Fase Kotak</span>
+            </div>
+            <p style="font-weight:700; font-size:0.9rem;">Spotlight ➔ <span style="color:#fcd34d;">Casket</span> ➔ Balls</p>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;"><strong>WAJIB:</strong> Segera tembak/hancurkan kotak (<em>Casket</em>) jika ada teman random yang terkurung!</p>
+          </div>
+
+          <div class="phase-item p3">
+            <div style="display:flex; justify-content:space-between; font-size:0.74rem; font-weight:800; color:#fca5a5; margin-bottom:3px;">
+              <span>FASE 1 • HP &lt; 25%</span><span>ZONA MEMATIKAN</span>
+            </div>
+            <p style="font-weight:700; font-size:0.9rem;">Spotlight ➔ Casket ➔ Balls ➔ <span style="color:#ef4444;">WHEELS OF WONDER</span></p>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">Begitu bos mengangkat 1 kaki, langsung <strong>Blink ke samping</strong>, masuk <strong>Side Nook</strong>, atau tekan <strong>Eul's / Wind Waker</strong>.</p>
+          </div>
+
+          <div class="phase-item p4" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; font-size:0.74rem; font-weight:800; color:#d8b4fe; margin-bottom:3px;">
+              <span>FASE 2 • SETELAH "VICTORY?"</span><span>THE ENCORE</span>
+            </div>
+            <p style="font-weight:700; font-size:0.9rem;">Simpan Satanic, Wind Waker, &amp; 3 Nyawa!</p>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">Sisakan gold untuk refill nyawa sebelum Fase 2 dimulai. Jangan habiskan semua charge di akhir Fase 1.</p>
+          </div>
+        </div>
+
+        <div class="card card-brass">
+          <h2 class="section-title">🎡 Diagram Arena &amp; Side Nooks Aman</h2>
+          <p class="section-sub" style="margin-bottom:12px;">Gunakan ceruk pinggir arena untuk menghindari lintasan roda tanpa membuang nyawa.</p>
+          <div class="arena-wrap">
+            <svg viewBox="0 0 360 235" width="100%" style="max-width:370px; height:auto;" xmlns="http://www.w3.org/2000/svg">
+              <rect x="42" y="20" width="276" height="175" rx="18" fill="#131722" stroke="#d4a353" stroke-width="2.5"/>
+              <rect x="10" y="80" width="35" height="56" rx="6" fill="rgba(16,185,129,0.22)" stroke="#10b981" stroke-width="2"/>
+              <text x="27.5" y="105" fill="#6ee7b7" font-size="8.5" font-weight="700" text-anchor="middle">CERUK</text>
+              <text x="27.5" y="116" fill="#6ee7b7" font-size="8.5" font-weight="700" text-anchor="middle">KIRI</text>
+              <rect x="315" y="80" width="35" height="56" rx="6" fill="rgba(16,185,129,0.22)" stroke="#10b981" stroke-width="2"/>
+              <text x="332.5" y="105" fill="#6ee7b7" font-size="8.5" font-weight="700" text-anchor="middle">CERUK</text>
+              <text x="332.5" y="116" fill="#6ee7b7" font-size="8.5" font-weight="700" text-anchor="middle">KANAN</text>
+              <rect x="136" y="191" width="88" height="32" rx="6" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2"/>
+              <text x="180" y="211" fill="#7dd3fc" font-size="9" font-weight="700" text-anchor="middle">CERUK PINTU</text>
+              <line x1="120" y1="28" x2="120" y2="188" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <line x1="240" y1="28" x2="240" y2="188" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <line x1="50" y1="70" x2="310" y2="70" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <line x1="50" y1="146" x2="310" y2="146" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <circle cx="180" cy="108" r="25" fill="rgba(239,68,68,0.2)" stroke="#ef4444" stroke-width="2"/>
+              <text x="180" y="105" fill="#fff" font-size="14" text-anchor="middle">🤡</text>
+              <text x="180" y="121" fill="#fca5a5" font-size="8.5" font-weight="700" text-anchor="middle">COGLIACCI</text>
+              <rect x="52" y="28" width="96" height="22" rx="5" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1"/>
+              <text x="100" y="42" fill="#7dd3fc" font-size="8" font-weight="700" text-anchor="middle">⚡ Blink ke samping</text>
+              <rect x="212" y="28" width="96" height="22" rx="5" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="1"/>
+              <text x="260" y="42" fill="#6ee7b7" font-size="8" font-weight="700" text-anchor="middle">🌪️ Darurat: Eul's/WW</text>
+            </svg>
+            <div style="font-size:0.78rem; color:var(--text-muted); width:100%; display:flex; flex-direction:column; gap:5px;">
+              <div><strong style="color:#6ee7b7;">● Roda Vertikal (Merah):</strong> Sembunyi di <strong>Ceruk Kiri / Kanan</strong>.</div>
+              <div><strong style="color:#7dd3fc;">● Roda Horizontal (Oranye):</strong> Sembunyi di <strong>Ceruk Pintu Masuk</strong>.</div>
+              <div><strong style="color:var(--gold-light);">● Checklist Pra-Bos:</strong> Penuhi <strong>3 Nyawa</strong> (~680–800g/nyawa) sebelum beli item luxury lain (kecuali Eul's/Wind Waker).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">🌳 Strange Exchange Upgrade Tree Priority</h2>
+        <p class="section-sub" style="margin-bottom:12px;">Reset poin <strong>GRATIS</strong> kapan saja — sesuaikan dengan role hero sebelum queue.</p>
+        <div class="two-col" style="margin-bottom:0;">
+          <div class="recipe-box" style="border-left:3px solid var(--gold);">
+            <strong style="color:var(--gold-light);">1. Resources ➔ Tier 4 (WAJIB PERTAMA)</strong>
+            <span style="color:var(--text-muted);">Membuka <strong>Extra Life gratis</strong> sejak awal run + bonus ekonomi gold &amp; shop.</span>
+          </div>
+          <div class="recipe-box" style="border-left:3px solid var(--caster);">
+            <strong style="color:#d8b4fe;">2. Power &amp; Shop</strong>
+            <span style="color:var(--text-muted);">Menjamin room awal mulus tanpa kehilangan nyawa &amp; mempermudah cari komponen diskon.</span>
+          </div>
+          <div class="recipe-box" style="border-left:3px solid var(--carry);">
+            <strong style="color:#fca5a5;">3. Attack (Khusus Carry)</strong>
+            <span style="color:var(--text-muted);">Prioritaskan Attack Speed &amp; Damage untuk menembus damage check Cogliacci.</span>
+          </div>
+          <div class="recipe-box" style="border-left:3px solid var(--support);">
+            <strong style="color:#6ee7b7;">4. Survival (Tank / Support / Caster)</strong>
+            <span style="color:var(--text-muted);">Prioritaskan Evasion, Lifesteal, &amp; Max HP agar kuat menahan tekanan mob &amp; bos.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>Panduan 31 Hero Midway of Madness — Puppet King &amp; Insanity (Patch 7.42a · Build 7035) • Progress tersimpan otomatis di browser.</div>
+    <div style="margin-top:4px; opacity:0.85;">
+      ℹ️ Catatan Aset: Portrait hero, item reguler, komponen, dan Souvenir menggunakan tekstur resmi Valve Dota 2 CDN; item/hero eksklusif event yang belum tersedia di CDN publik otomatis menampilkan emblem SVG Dota-style.
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       HERO DETAIL MODAL
+  ========================================================================== -->
+  <div id="hero-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div id="modal-header" class="modal-header"></div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. OFFICIAL VALVE DOTA 2 CDN ICON ENGINE + GRACEFUL SVG FALLBACK
+    // =========================================================================
+    const CDN = "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react";
+
+    function escAttr(s) {
+      return String(s || "").replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+    }
+
+    // Generate clean Dota-style fallback SVG when CDN image fails or is event-exclusive
+    function makeFallbackSVG(label, kind) {
+      const txt = (label || "?").replace(/[^A-Za-z0-9 ]/g, "").trim();
+      const parts = txt.split(/\s+/);
+      const initials = parts.length > 1 ? (parts[0][0] + parts[1][0]).toUpperCase() : txt.slice(0, 2).toUpperCase();
+      let bg1 = "#1f2937", bg2 = "#0f172a", fg = "#f3d285";
+      if (kind === "hero")    { bg1 = "#311638"; bg2 = "#110b1c"; fg = "#f3d285"; }
+      if (kind === "antique") { bg1 = "#3b260b"; bg2 = "#140d06"; fg = "#fde047"; }
+      if (kind === "souvenir"){ bg1 = "#2a1642"; bg2 = "#12091e"; fg = "#f3d285"; }
+      return `<svg viewBox="0 0 64 64" width="100%" height="100%" style="display:block;" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="fb_${initials}_${kind}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+        <rect width="64" height="64" fill="url(#fb_${initials}_${kind})"/>
+        <circle cx="32" cy="32" r="22" fill="none" stroke="${fg}" stroke-opacity="0.28" stroke-width="2"/>
+        <text x="32" y="38" fill="${fg}" font-family="Georgia,serif" font-size="20" font-weight="700" text-anchor="middle">${initials}</text>
+      </svg>`;
+    }
+
+    window.handleIconError = function(imgEl, label, kind) {
+      if (!imgEl || !imgEl.parentNode) return;
+      imgEl.outerHTML = makeFallbackSVG(label, kind);
+    };
+
+    function renderHeroPortrait(slug, name, large = false) {
+      const url = `${CDN}/heroes/${slug}.png`;
+      return `<div class="hero-portrait-wrap ${large ? 'lg' : ''}" title="${escAttr(name)}">
+        <img src="${url}" alt="${escAttr(name)}" loading="lazy" onerror="handleIconError(this,'${escAttr(name)}','hero')" />
+      </div>`;
+    }
+
+    function renderItemIcon(slug, name, size = 34, isAntique = false) {
+      const url = `${CDN}/items/${slug}.png`;
+      const w = Math.round(size * 1.32); // Official Dota 2 item aspect ratio ~4:3
+      return `<div class="dota-item-icon ${isAntique ? 'antique' : ''}" style="width:${w}px;height:${size}px;" title="${escAttr(name)}">
+        <img src="${url}" alt="${escAttr(name)}" loading="lazy" onerror="handleIconError(this,'${escAttr(name)}','${isAntique ? 'antique' : 'item'}')" />
+      </div>`;
+    }
+
+    function renderSouvenirIcon(slug, name, size = 38, isItemIcon = false, danger = false) {
+      const url = isItemIcon ? `${CDN}/items/${slug}.png` : `${CDN}/abilities/${slug}.png`;
+      return `<div class="souv-frame ${danger ? 'danger' : ''}" style="width:${size}px;height:${size}px;" title="Souvenir: ${escAttr(name)}">
+        <div class="souv-frame-inner">
+          <img src="${url}" alt="${escAttr(name)}" loading="lazy" onerror="handleIconError(this,'${escAttr(name)}','souvenir')" />
+        </div>
+      </div>`;
+    }
+
+    // Shared Souvenir -> Official Valve CDN Ability/Item Icon Map
+    const SHARED_ICON_MAP = {
+      "Phoenix Ash":               { slug:"phoenix_ash", isItem:true },
+      "Veil of Avernus":           { slug:"abaddon_aphotic_shield", isItem:false },
+      "Claszureme Cloak":          { slug:"faceless_void_time_walk", isItem:false },
+      "Aggron's Lucky Tibia":      { slug:"ogre_magi_multicast", isItem:false },
+      "Old Pebble":                { slug:"tiny_grow", isItem:false },
+      "Slyrak's Heart":            { slug:"dragon_knight_elder_dragon_form", isItem:false },
+      "Side Gunner":               { slug:"gyrocopter_flak_cannon", isItem:false },
+      "Gatling Core":              { slug:"tinker_rearm", isItem:false },
+      "Staff of the Scion":        { slug:"skywrath_mage_arcane_bolt", isItem:false },
+      "Frostburn Skull":           { slug:"crystal_maiden_frostbite", isItem:false },
+      "Slom Whistle":              { slug:"beastmaster_call_of_the_wild_hawk", isItem:false },
+      "Chaotic Sacrifice":         { slug:"warlock_rain_of_chaos", isItem:false },
+      "Trample Claws":             { slug:"centaur_stampede", isItem:false },
+      "Oyo Malt Draught":          { slug:"brewmaster_drunken_brawler", isItem:false },
+      "Strygwyr's Tooth":          { slug:"bloodseeker_thirst", isItem:false },
+      "Shopkeeper's Favor":        { slug:"hand_of_midas", isItem:true },
+      "Razzil's Midas Tonic":      { slug:"alchemist_goblins_greed", isItem:false },
+      "Gorgon's Gem":              { slug:"medusa_stone_gaze", isItem:false },
+      "Unicycle":                  { slug:"pangolier_gyroshell", isItem:false },
+      "Loomkeeper's Chausses":     { slug:"weaver_shukuchi", isItem:false },
+      "Nightsilver Glaive":        { slug:"luna_moon_glaive", isItem:false },
+      "Paragon's Hammer":          { slug:"omniknight_hammer_of_purity", isItem:false },
+      "Gummy Vitamin":             { slug:"enchanted_mango", isItem:true },
+      "Fundamental Threads":       { slug:"enigma_midnight_pulse", isItem:false },
+      "Aiushtha's Pendant":        { slug:"enchantress_natures_attendants", isItem:false },
+      "Stormcrafter's Armor":      { slug:"razor_unstable_current", isItem:false },
+      "Jaw of the Vile":           { slug:"pudge_dismember", isItem:false },
+      "Flightless Tachi":          { slug:"juggernaut_blade_dance", isItem:false },
+      "Zaru'Kina Cape":            { slug:"windrunner_windrun", isItem:false },
+      "Voodoo Staff":              { slug:"witch_doctor_voodoo_restoration", isItem:false },
+      "Calming Mask":              { slug:"dazzle_shadow_wave", isItem:false },
+      "Aziyog Scythe":             { slug:"necrolyte_reapers_scythe", isItem:false },
+      "Shadow Priest's Chasuble":  { slug:"dazzle_shallow_grave", isItem:false },
+      "Circlet of the Omniscience":{ slug:"omniknight_purification", isItem:false },
+      "Axe":                       { slug:"axe_culling_blade", isItem:false },
+      "Rigwarl's Backplate":       { slug:"bristleback_bristleback", isItem:false },
+      "Ball of Light":             { slug:"keeper_of_the_light_illuminate", isItem:false },
+      "Grand Magus Staff":         { slug:"rubick_spell_steal", isItem:false },
+      "Keen Beacon":               { slug:"tinker_march_of_the_machines", isItem:false },
+      "Olympian Gauntlets":        { slug:"zuus_thundergods_wrath", isItem:false },
+      "Lightning General's Hat":   { slug:"storm_spirit_overload", isItem:false },
+      "Explosive Boots":           { slug:"techies_suicide", isItem:false },
+      "Fishing Pole":              { slug:"pudge_meat_hook", isItem:false },
+      "Nothl Spear":               { slug:"huskar_burning_spear", isItem:false },
+      "Yurnero's Katana":          { slug:"juggernaut_omni_slash", isItem:false },
+      "Xin's Flame":               { slug:"ember_spirit_flame_guard", isItem:false },
+      "Nishai Totem":              { slug:"earthshaker_enchant_totem", isItem:false },
+      "King's Pincer":             { slug:"sandking_burrowstrike", isItem:false },
+      "Frogling Bell":             { slug:"lion_voodoo", isItem:false },
+      "Shodo Tanto":               { slug:"kez_shodo_sai", isItem:false },
+      "Ultimyr Hellchains":        { slug:"warlock_fatal_bonds", isItem:false }
+    };
+
+    function getSharedIcon(name, size = 34, danger = false) {
+      const m = SHARED_ICON_MAP[name] || { slug:"phoenix_ash", isItem:true };
+      return renderSouvenirIcon(m.slug, name, size, m.isItem, danger);
+    }
+
+    // =========================================================================
+    // 2. ANTIQUES DATABASE (WITH OFFICIAL VALVE COMPONENT SLUGS)
+    // =========================================================================
+    const ANTIQUES = {
+      "Ballista": {
+        name:"Ballista", slug:"ballista", gold:"6.500g", role:"carry", pool:"12/31 Hero — Cek pool shop",
+        scroll:"Scroll 1.800g",
+        comps:[
+          { n:"Enchanted Quiver", s:"enchanted_quiver" },
+          { n:"Dragon Lance", s:"dragon_lance" },
+          { n:"Broadsword", s:"broadsword" },
+          { n:"Staff of Wizardry", s:"staff_of_wizardry" },
+          { n:"Ogre Axe", s:"ogre_axe" },
+          { n:"2× Band of Elvenskin", s:"boots_of_elves" }
+        ],
+        effect:"+400 Attack Range! Pasif Certain Strike (+250 magic dmg, True Strike, +350 range berkala) & Siege Shot (knockback)."
+      },
+      "Watcher's Gaze": {
+        name:"Watcher's Gaze", slug:"watchers_gaze", gold:"5.975g", role:"carry", pool:"10/31 Hero — Cukup 1× per tim!",
+        scroll:"Scroll 1.500g",
+        comps:[
+          { n:"Desolator", s:"desolator" },
+          { n:"Helm of Iron Will", s:"helm_of_iron_will" },
+          { n:"2× Mithril Hammer", s:"mithril_hammer" },
+          { n:"Blight Stone", s:"blight_stone" }
+        ],
+        effect:"+80 Damage, Corruption (-8 Armor 7s), Aktif Stone Gaze (+25% physical dmg diterima musuh)."
+      },
+      "Treads of Ermacor": {
+        name:"Treads of Ermacor", slug:"treads_of_ermacor", gold:"5.400g", role:"carry", pool:"19/31 Hero — Sering Ada",
+        scroll:"Scroll 2.000g",
+        comps:[
+          { n:"Power Treads", s:"power_treads" },
+          { n:"Vambrace", s:"vambrace" },
+          { n:"2× Wraith/Bracer/Null Kembar", s:"wraith_band" }
+        ],
+        effect:"+70 MS, +30 AS, +30 Selected Stat (AGI: +8 Armor & +40 AS). Menampung banyak slot Augment!"
+      },
+      "Elven Tunic": {
+        name:"Elven Tunic", slug:"elven_tunic", gold:"5.500g", role:"carry", pool:"13/31 Hero — Cek pool shop",
+        scroll:"Scroll 500g",
+        comps:[
+          { n:"Pelt of the Old Wolf", s:"pelt_of_the_old_wolf" },
+          { n:"Hyperstone", s:"hyperstone" },
+          { n:"2× Talisman of Evasion", s:"talisman_of_evasion" },
+          { n:"Wind Lace", s:"wind_lace" },
+          { n:"Ring of Protection", s:"ring_of_protection" }
+        ],
+        effect:"+60 Attack Speed, +30% Evasion, +6 Armor, +30 Movement Speed."
+      },
+      "Apex": {
+        name:"Apex", slug:"apex", gold:"7.800g", role:"carry", pool:"31/31 Hero — Pasti Ada",
+        scroll:"Scroll 3.000g",
+        comps:[
+          { n:"Vambrace", s:"vambrace" },
+          { n:"Reaver / Mystic / Eaglesong", s:"reaver" },
+          { n:"2× Bracer/Wraith/Null Kembar", s:"bracer" }
+        ],
+        effect:"+75 Primary Attribute (+40 All Attributes untuk hero Universal seperti Snapfire!)."
+      },
+      "Spell Prism": {
+        name:"Spell Prism", slug:"spell_prism", gold:"5.400g", role:"caster", pool:"29/31 Hero — Hampir Pasti Ada",
+        scroll:"Scroll 600g",
+        comps:[
+          { n:"Quickening Charm", s:"quickening_charm" },
+          { n:"Ultimate Orb", s:"ultimate_orb" },
+          { n:"Perseverance", s:"perseverance" }
+        ],
+        effect:"+15 All Stats, +20% Cooldown Reduction (STACK dengan Octarine Core!), +8 HP Regen, +4 Mana Regen."
+      },
+      "Trident": {
+        name:"Trident", slug:"trident", gold:"7.000g", role:"caster", pool:"11/31 Hero — Cek pool shop",
+        scroll:"Scroll 1.000g",
+        comps:[
+          { n:"Kaya", s:"kaya" },
+          { n:"Sange", s:"sange" },
+          { n:"Yasha", s:"yasha" }
+        ],
+        effect:"+30 All Stats, +30% Status Res & Health Restoration, +15% Spell Amp, +30% Cast Speed."
+      },
+      "Timeless Relic": {
+        name:"Timeless Relic", slug:"timeless_relic", gold:"4.650g", role:"caster", pool:"23/31 Hero — Sering Ada",
+        scroll:"Scroll 1.000g",
+        comps:[
+          { n:"Fairy's Trinket", s:"fairys_trinket" },
+          { n:"Mystic Staff", s:"mystic_staff" },
+          { n:"Fluffy Hat", s:"fluffy_hat" },
+          { n:"Mantle of Int", s:"mantle" }
+        ],
+        effect:"+225 HP, +35 INT, +15% Spell Amplification, +15% Debuff Duration."
+      },
+      "Minotaur Horn": {
+        name:"Minotaur Horn", slug:"minotaur_horn", gold:"3.925g", role:"tank", pool:"8/31 Hero — Tanpa Scroll!",
+        scroll:"Tanpa Scroll",
+        comps:[
+          { n:"Sange", s:"sange" },
+          { n:"Vanguard", s:"vanguard" },
+          { n:"Wind Lace", s:"wind_lace" }
+        ],
+        effect:"Antique Tank termurah! Aktif Stampede memberi Debuff Immunity selama menerjang hingga 3 detik setelahnya."
+      },
+      "Paladin Sword": {
+        name:"Paladin Sword", slug:"paladin_sword", gold:"4.850g", role:"tank", pool:"26/31 Hero — Sangat Sering Ada",
+        scroll:"Scroll 1.000g",
+        comps:[
+          { n:"Sange", s:"sange" },
+          { n:"Vampire Fangs", s:"vampire_fangs" }
+        ],
+        effect:"+45 Damage, +20 STR, +30% Slow Res, +15% Health Restoration, +20% Lifesteal, +10% Spell Lifesteal."
+      },
+      "Arcanist's Armor": {
+        name:"Arcanist's Armor", slug:"arcanists_armor", gold:"8.250g", role:"tank", pool:"15/31 Hero — Cukup 1× per tim!",
+        scroll:"Scroll 1.500g",
+        comps:[
+          { n:"Consecrated Wraps", s:"consecrated_wraps" },
+          { n:"Pipe of Insight", s:"pipe" },
+          { n:"Buckler", s:"buckler" }
+        ],
+        effect:"Aktif Mega Shield: barrier 425 pure damage + pantulan 25% damage ke seluruh tim dalam radius 1200."
+      },
+      "Telescope": {
+        name:"Telescope", slug:"telescope", gold:"5.415g", role:"support", pool:"13/31 Hero — Cukup 1× per tim!",
+        scroll:"Tanpa Scroll",
+        comps:[
+          { n:"Keen Optic", s:"keen_optic" },
+          { n:"Aether Lens", s:"aether_lens" },
+          { n:"Ultimate Orb", s:"ultimate_orb" },
+          { n:"Sage's Mask", s:"sobi_mask" },
+          { n:"Mantle of Int", s:"mantle" }
+        ],
+        effect:"Aura 1200 radius: +150 Cast Range seluruh tim & +150 Attack Range semua hero Ranged."
+      },
+      "Force Boots": {
+        name:"Force Boots", slug:"force_boots", gold:"4.800g", role:"support", pool:"15/31 Hero — Tanpa Scroll",
+        scroll:"Tanpa Scroll",
+        comps:[
+          { n:"Boots of Speed", s:"boots" },
+          { n:"Force Staff", s:"force_staff" },
+          { n:"Aether Lens", s:"aether_lens" }
+        ],
+        effect:"+115 MS, +30 HP Regen, +200 Cast Range. Aktif dorong 750 unit & Dispel jika dipakai ke teman."
+      },
+      "Trickster Cloak": {
+        name:"Trickster Cloak", slug:"trickster_cloak", gold:"5.925g", role:"support", pool:"14/31 Hero — Cek pool shop",
+        scroll:"Scroll 1.200g",
+        comps:[
+          { n:"Solar Crest", s:"solar_crest" },
+          { n:"Glimmer Cape", s:"glimmer_cape" }
+        ],
+        effect:"+10 Armor, +25% Magic Res. Aktif barrier 550, +60 AS, +5.5 Armor, +25% MS, & invis."
+      },
+      "Wand of the Brine": {
+        name:"Wand of the Brine", slug:"wand_of_the_brine", gold:"5.400g", role:"support", pool:"13/31 Hero — Cek pool shop",
+        scroll:"Scroll 600g",
+        comps:[
+          { n:"Mystic Staff", s:"mystic_staff" },
+          { n:"Kaya", s:"kaya" }
+        ],
+        effect:"+50 INT, +10% Spell Amp. Aktif Brinefoam: gelembung invulnerable 3s + heal 130/detik ke teman."
+      },
+      "Slippers of the Abyss": {
+        name:"Slippers of the Abyss", slug:"slippers_of_the_abyss", gold:"5.700g", role:"carry", pool:"16/31 Hero — Cek pool shop",
+        scroll:"Scroll 1.150g",
+        comps:[
+          { n:"Phase Boots", s:"phase_boots" },
+          { n:"Mask of Madness", s:"mask_of_madness" },
+          { n:"Talisman of Evasion", s:"talisman_of_evasion" }
+        ],
+        effect:"+65 MS, +50/+25 Dmg, +25% Lifesteal, +20% Evasion. Aktif +110 AS & phased TANPA kena silence."
+      },
+      "Vindicator's Axe": {
+        name:"Vindicator's Axe", slug:"vindicators_axe", gold:"6.250g", role:"carry", pool:"16/31 Hero — Cek pool shop",
+        scroll:"Scroll 250g",
+        comps:[
+          { n:"Mask of Madness", s:"mask_of_madness" },
+          { n:"Demon Edge", s:"demon_edge" },
+          { n:"Yasha", s:"yasha" }
+        ],
+        effect:"+60 Dmg, +30 AS, +22% Lifesteal. Aktif Berserk +100 AS."
+      },
+      "Penta-Edged Sword": {
+        name:"Penta-Edged Sword", slug:"penta_edged_sword", gold:"6.500g", role:"carry", pool:"8/31 Hero — Cek pool shop",
+        scroll:"Scroll 1.500g",
+        comps:[
+          { n:"Broom Handle", s:"broom_handle" },
+          { n:"Broadsword", s:"broadsword" },
+          { n:"Sacred Relic", s:"sacred_relic" }
+        ],
+        effect:"+87 Dmg, +7 Armor, +100 Melee Range. Pasif crit 185% + slow."
+      }
+    };
+
+    // Regular Items Helper
+    const REG_ITEMS = {
+      "Wind Waker":       { n:"Eul's ➔ Wind Waker", s:"wind_waker", wajib:true, note:"Wajib #1 survival fase Wheels Cogliacci" },
+      "Blink Dagger":     { n:"Blink Dagger", s:"blink", wajib:true, note:"Wajib kabur instan ke Side Nook" },
+      "Daedalus":         { n:"Daedalus", s:"greater_crit", wajib:false, note:"DPS fisik utama (pasang Augment Passive Stats)" },
+      "Satanic":          { n:"Satanic", s:"satanic", wajib:false, note:"Sustain mandiri adu tembak di bos" },
+      "Ristul's Devotion":{ n:"Ristul's Devotion", s:"ristuls_devotion", wajib:false, note:"1×/tim — Aura lifesteal & damage party" },
+      "Octarine Core":    { n:"Octarine Core", s:"octarine_core", wajib:false, note:"Stack CDR dengan Spell Prism" },
+      "Blade Mail":       { n:"Blade Mail", s:"blade_mail", wajib:false, note:"Core stage wave 1–14 untuk Tank" },
+      "Aghanim's Scepter":{ n:"Aghanim's Scepter", s:"ultimate_scepter", wajib:false, note:"Upgrade defensif / scaling skill" },
+      "Aghanim's Shard":  { n:"Aghanim's Shard", s:"aghanims_shard", wajib:false, note:"Utilitas tambahan / proc pasif" }
+    };
+
+    // =========================================================================
+    // 3. SHARED & FLEX FALLBACK DATA (TAB 2)
+    // =========================================================================
+    const TOP5_FALLBACKS = [
+      { rank:"#1", name:"Phoenix Ash", count:"29 Flex + Techies",
+        effect:"Revive 1×/stage dengan HP & Mana penuh + semua cooldown ter-refresh setelah 6 detik.",
+        when:"Ambil di SEMUA role jika muncul—asuransi nyawa paling berharga di Cogliacci & The Encore." },
+      { rank:"#2", name:"Veil of Avernus", count:"16 Hero + 6 Flex",
+        effect:"Barrier all-damage 20% Max HP + Strong Dispel tiap 22 detik + ledakan 80% nilai barrier.",
+        when:"Prioritas utama Tank, Support, & Caster untuk anti-burst & dispel otomatis." },
+      { rank:"#3", name:"Claszureme Cloak", count:"21 Hero + 5 Flex",
+        effect:"20% peluang menjadi phased, invulnerable, & 1000 MS selama 1.5 detik saat menerima damage.",
+        when:"Sangat kuat untuk hero tipis (Carry/Support) agar tidak mati mendadak kena bola/roda." },
+      { rank:"#4", name:"Aggron's Lucky Tibia", count:"29 Flex + Invoker",
+        effect:"25% peluang langsung me-refresh cooldown ability setiap kali cast skill.",
+        when:"Wajib ambil untuk Caster, Support, & Snapfire (spam Lil' Shredder tanpa putus!)." },
+      { rank:"#5", name:"Old Pebble", count:"16 Hero + 9 Flex",
+        effect:"Tiap selesai stage tempur: permanen +1 Armor, +20 Base Damage, +4 MS (+7% size, -5% AS).",
+        when:"Ambil sejak stage awal untuk Carry & Bruiser (scaling base damage mentah masuk ke Daedalus)." }
+    ];
+
+    const ROLE_FALLBACK_MATRIX = {
+      carry: {
+        title:"🔴 Carry / Boss DPS Fallback",
+        items:[
+          { name:"Gatling Core", why:"Attack speed eksponensial saat menembak terus-menerus—kombo terbaik dengan Daedalus & Satanic." },
+          { name:"Side Gunner", why:"(Ranged-Only) Tembakan otomatis tambahan; DPS tetap jalan saat lari menghindari Wheels." },
+          { name:"Slyrak's Heart", why:"Berubah jadi naga ranged (+attack range & splash damage) untuk clear wave aman." },
+          { name:"Old Pebble", why:"Base damage mentah permanen tiap stage—sangat bagus diambil di awal run." },
+          { name:"Phoenix Ash", why:"Nyawa ekstra gratis 1×/stage + refresh Satanic & Wind Waker." },
+          { name:"Claszureme Cloak", why:"Anti one-shot darurat saat terkena proyektil Cogliacci." }
+        ]
+      },
+      tank: {
+        title:"🟠 Tank / Frontliner Fallback",
+        items:[
+          { name:"Veil of Avernus", why:"Barrier 20% Max HP + Strong Dispel tiap 22 detik—terbaik untuk menahan mob & bos." },
+          { name:"Phoenix Ash", why:"Revive penuh + refresh cooldown Blink, Call/Ghostship, & Wind Waker." },
+          { name:"Oyo Malt Draught", why:"+20% Status Resistance & sustain bruiser untuk mengurangi durasi disable." },
+          { name:"Claszureme Cloak", why:"Invulnerability 1.5s + 1000 MS untuk keluar dari kepungan." },
+          { name:"Slom Whistle", why:"Damage & utilitas yang scaling dari 75% Strength." },
+          { name:"Trample Claws", why:"Mobilitas & damage area tambahan untuk membersihkan swarm." },
+          { name:"Strygwyr's Tooth", why:"Sustain & kecepatan gerak/serang tambahan saat adu badan." }
+        ]
+      },
+      support: {
+        title:"🟢 Support / Saver Fallback",
+        items:[
+          { name:"Phoenix Ash", why:"Support wajib hidup paling akhir—revive gratis + refresh semua skill save." },
+          { name:"Aggron's Lucky Tibia", why:"25% peluang refresh skill heal/grave/save secara instan!" },
+          { name:"Veil of Avernus", why:"Barrier + Strong Dispel otomatis supaya tidak mati duluan sebelum nge-save carry." },
+          { name:"Claszureme Cloak", why:"Phased + 1000 MS 1.5 detik buat kabur dari Wheels." },
+          { name:"Chaotic Sacrifice", why:"Scaling utilitas/damage tambahan untuk membantu tim di stage tengah." },
+          { name:"Shopkeeper's Favor", why:"2 free shop rerolls tiap stage—mempercepat jadi Telescope & Force Boots." }
+        ]
+      },
+      caster: {
+        title:"🟣 Caster / Utility Fallback",
+        items:[
+          { name:"Aggron's Lucky Tibia", why:"Prioritas #1 Caster! 25% peluang refresh ability tiap cast." },
+          { name:"Staff of the Scion", why:"Otomatis tembak Arcane Bolt tiap 1.2 detik (25 + 150% INT)." },
+          { name:"Frostburn Skull", why:"Menerapkan Frostbite otomatis saat menghasilkan magic/pure damage." },
+          { name:"Veil of Avernus", why:"Barrier + Strong Dispel untuk menjaga caster tipis tetap hidup." },
+          { name:"Phoenix Ash", why:"Asuransi nyawa + refresh semua cooldown ultimate." },
+          { name:"Chaotic Sacrifice", why:"Tambahan scaling spell di stage wave." }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 4. COMPLETE, HONEST, OBJECTIVE DATA FOR ALL 31 HEROES (BUILD 7035)
+    // =========================================================================
+    const ROLE_LABELS = {
+      carry:   { label:"Carry / Boss DPS", icon:"🔴" },
+      tank:    { label:"Tank / Frontliner", icon:"🟠" },
+      support: { label:"Support / Saver", icon:"🟢" },
+      caster:  { label:"Caster / Utility", icon:"🟣" }
+    };
+
+    const HEROES = [
+      { id:"sniper", name:"Sniper", slug:"sniper", role:"carry", tier:"S",
+        summary:"Jarak tembak teraman di Cogliacci (Ballista + Drum Magazine); HP sangat tipis, wajib Wind Waker & Blink.",
+        antiques:["Ballista","Treads of Ermacor","Watcher's Gaze","Elven Tunic"],
+        regulars:["Daedalus","Wind Waker","Blink Dagger","Satanic"],
+        exclusives:[
+          { n:"Drum Magazine", s:"sniper_take_aim", prio:true, lv1:false, d:"Take Aim menumpuk +50 AS per serangan — #1 paling konsisten di Solo Queue." },
+          { n:"Training Scope", s:"sniper_assassinate", prio:false, lv1:true, d:"Assassinate Lv.1 (+1 max lvl), tembus area cone, dibatasi 5 Captain per stage." },
+          { n:"Sawed-off Barrel", s:"sniper_headshot", prio:false, lv1:false, d:"Headshot bisa diaktifkan untuk menembak area cone 600 range." },
+          { n:"Flak Bombs", s:"sniper_shrapnel", prio:false, lv1:false, d:"Musuh mati di Shrapnel meledak & stun 1 detik." }
+        ],
+        sharedBackup:[
+          { n:"Gatling Core", r:"Attack speed machine-gun saat menembak bos terus-menerus." },
+          { n:"Side Gunner", r:"DPS otomatis tetap jalan sambil lari menghindari Wheels." },
+          { n:"Slyrak's Heart", r:"Tambahan attack range & splash damage untuk clear wave aman." },
+          { n:"Phoenix Ash", r:"(Flex) Nyawa ekstra + refresh Satanic & Wind Waker. Skip Nightsilver Glaive!" }
+        ],
+        fullShared:["Slyrak's Heart","Nightsilver Glaive","Gummy Vitamin","Side Gunner","Claszureme Cloak","Gatling Core","Jaw of the Vile","Flightless Tachi","Chaotic Sacrifice","Zaru'Kina Cape","Voodoo Staff","Calming Mask"],
+        tip:"Utamakan Drum Magazine + Gatling Core di solo queue. Jaga jarak maksimal dengan Ballista & hindari Paragon's Hammer." },
+
+      { id:"snapfire", name:"Snapfire", slug:"snapfire", role:"carry", tier:"S+",
+        summary:"Boss killer Insanity 75/83 lewat minus-armor Lil' Shredder + CDR. Pool 14 Antique gemuk—kunci komponen polos sejak Stage 1–2!",
+        antiques:["Spell Prism","Watcher's Gaze","Ballista","Apex"],
+        regulars:["Daedalus","Octarine Core","Wind Waker","Satanic","Blink Dagger"],
+        exclusives:[
+          { n:"Spread Shooter", s:"snapfire_lil_shredder", prio:true, lv1:false, d:"Lil' Shredder menembak +2 musuh tambahan — #1 wajib untuk wave & bos!" },
+          { n:"Autocannon", s:"snapfire_mortimer_kisses", prio:false, lv1:true, d:"Mortimer Kisses Lv.1 (+1 max lvl)." },
+          { n:"Dragon Shells", s:"snapfire_mortimer_kisses", prio:false, lv1:true, d:"Mortimer Kisses Lv.1 + charge Scatterblast." },
+          { n:"Sugarsnaps", s:"snapfire_firesnap_cookie", prio:false, lv1:false, d:"Firesnap Cookie menyembuhkan teman." },
+          { n:"Rizzrak's Saw", s:"shredder_whirling_death", prio:false, lv1:false, d:"Cast spell memutar gergaji 100 + 10× armor pure damage." }
+        ],
+        sharedBackup:[
+          { n:"Side Gunner", r:"DPS tambahan otomatis saat sibuk kiting bos." },
+          { n:"Slyrak's Heart", r:"Splash damage & ekstra range untuk menjaga posisi." },
+          { n:"Claszureme Cloak", r:"Anti one-shot darurat saat terkena proyektil bos." },
+          { n:"Aggron's Lucky Tibia", r:"(Flex) 25% peluang refresh Lil' Shredder agar minus-armor tak putus!" }
+        ],
+        fullShared:["Slyrak's Heart","Oyo Malt Draught","Nightsilver Glaive","Gummy Vitamin","Side Gunner","Claszureme Cloak","Trample Claws","Ball of Light","Slom Whistle","Frostburn Skull","Grand Magus Staff"],
+        tip:"Skip build magic Mortimer Kisses! Prioritaskan Spell Prism + Watcher's Gaze + Daedalus agar minus-armor Lil' Shredder menumpuk terus." },
+
+      { id:"legion-commander", name:"Legion Commander", slug:"legion_commander", role:"tank", tier:"S+",
+        summary:"Frontliner mandiri terbaik (gratisan tanpa Cogs). Kuat menahan swarm & bisa strong dispel teman lewat Press the Attack.",
+        antiques:["Minotaur Horn","Paladin Sword","Arcanist's Armor","Apex"],
+        regulars:["Blink Dagger","Wind Waker","Ristul's Devotion","Daedalus","Blade Mail"],
+        exclusives:[
+          { n:"Stonehall Gauntlet", s:"legion_commander_moment_of_courage", prio:true, lv1:false, d:"25% serangan memicu Moment of Courage tanpa mereset counter." },
+          { n:"Pyrebrand", s:"legion_commander_press_the_attack", prio:true, lv1:false, d:"Press the Attack +1% max HP regen & 600 AoE burn." },
+          { n:"Bronze Legion Emblem", s:"legion_commander_overwhelming_odds", prio:false, lv1:false, d:"Auto 25% Overwhelming Odds tiap 3 detik." },
+          { n:"Commander's Warhorn", s:"legion_commander_duel", prio:false, lv1:false, d:"Modifikasi Duel menjadi Gladiators, Unite!" }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier 20% Max HP + Strong Dispel tiap 22 detik." },
+          { n:"Old Pebble", r:"Scaling armor & base damage permanen tiap stage." },
+          { n:"Oyo Malt Draught", r:"+20% Status Resistance untuk menahan kerumunan mob." },
+          { n:"Phoenix Ash", r:"(Flex) Revive penuh + refresh semua cooldown defensif." }
+        ],
+        fullShared:["Oyo Malt Draught","Fundamental Threads","Trample Claws","Slom Whistle","Aziyog Scythe","Shadow Priest's Chasuble","Circlet of the Omniscience","Axe","Jaw of the Vile","Old Pebble","Veil of Avernus","Rigwarl's Backplate"],
+        tip:"Gunakan Press the Attack untuk strong dispel teman random, bawa Ristul's Devotion/Arcanist's Armor, dan bantu pecahkan Casket." },
+
+      { id:"lina", name:"Lina", slug:"lina", role:"carry", tier:"S+",
+        summary:"Transisi mulus dari wave-clear magic ke DPS Fiery Soul + crit. Tidak punya escape bawaan—wajib Wind Waker & Blink.",
+        antiques:["Ballista","Spell Prism","Trident","Treads of Ermacor"],
+        regulars:["Daedalus","Satanic","Wind Waker","Blink Dagger"],
+        exclusives:[
+          { n:"Smoldering Soul", s:"lina_fiery_soul", prio:true, lv1:false, d:"Serangan menerapkan Slow Burn 3% per stack Fiery Soul." },
+          { n:"Splintered Bolt", s:"lina_laguna_blade", prio:true, lv1:true, d:"Laguna Blade Lv.1 (+1 max lvl)." },
+          { n:"Brightest Core", s:"lina_light_strike_array", prio:false, lv1:false, d:"Light Strike Array menembakkan 5 bola api." },
+          { n:"Dragon Wings", s:"lina_dragon_slave", prio:false, lv1:false, d:"Dragon Slave +100 cast range." }
+        ],
+        sharedBackup:[
+          { n:"Aggron's Lucky Tibia", r:"(Flex) 25% peluang refresh skill untuk jaga Fiery Soul & burst." },
+          { n:"Phoenix Ash", r:"(Flex) Nyawa ekstra wajib untuk hero tanpa escape bawaan." },
+          { n:"Claszureme Cloak", r:"Anti one-shot darurat saat terkena bola/roda." },
+          { n:"Staff of the Scion", r:"Tambahan magic damage otomatis tiap 1.2 detik." }
+        ],
+        fullShared:["Claszureme Cloak","Slyrak's Heart","Side Gunner","Frostburn Skull","Staff of the Scion","Old Pebble","Veil of Avernus"],
+        tip:"Jaga stack Fiery Soul penuh sebelum masuk bos. Tembak dari jarak aman Ballista dan simpan Laguna Blade untuk pecahkan Casket." },
+
+      { id:"gyrocopter", name:"Gyrocopter", slug:"gyrocopter", role:"carry", tier:"S+",
+        summary:"Wave clear Flak Cannon super cepat & physical DPS kuat ke Cogliacci. Jarak serang pendek sebelum jadi Ballista.",
+        antiques:["Ballista","Watcher's Gaze","Treads of Ermacor","Elven Tunic"],
+        regulars:["Daedalus","Satanic","Wind Waker","Blink Dagger"],
+        exclusives:[
+          { n:"Napalm Array", s:"gyrocopter_flak_cannon", prio:true, lv1:false, d:"Tembakan pertama Flak Cannon meninggalkan jejak api 4 detik." },
+          { n:"Wingman's Badge", s:"gyrocopter_call_down", prio:false, lv1:true, d:"Call Down Lv.1 (+1 max lvl)." },
+          { n:"Aviator's Radio", s:"gyrocopter_call_down", prio:false, lv1:true, d:"Call Down Lv.1." },
+          { n:"Rocket Rig", s:"gyrocopter_rocket_barrage", prio:false, lv1:false, d:"Durasi Rocket Barrage +1 detik." }
+        ],
+        sharedBackup:[
+          { n:"Slyrak's Heart", r:"Tambahan attack range & splash damage untuk jaga jarak." },
+          { n:"Old Pebble", r:"Base damage permanen tiap stage masuk ke Flak & Daedalus." },
+          { n:"Strygwyr's Tooth", r:"Kecepatan serang & sustain tambahan." },
+          { n:"Phoenix Ash", r:"(Flex) Revive penuh di Cogliacci & The Encore." }
+        ],
+        fullShared:["Slyrak's Heart","Nightsilver Glaive","Strygwyr's Tooth","Old Pebble","Jaw of the Vile","Keen Beacon","Olympian Gauntlets","Lightning General's Hat","Zaru'Kina Cape","Staff of the Scion","Chaotic Sacrifice","Explosive Boots"],
+        tip:"Cicil Dragon Lance & Enchanted Quiver sejak stage 1–2 untuk Ballista. Pastikan tidak dobel Watcher's Gaze dengan carry lain." },
+
+      { id:"muerta", name:"Muerta", slug:"muerta", role:"carry", tier:"S+",
+        summary:"DPS eksplosif Gunslinger + kebal fisik Pierce the Veil. Padukan dengan item physical/crit karena bos Puppet King punya magic res tinggi.",
+        antiques:["Ballista","Spell Prism","Treads of Ermacor","Trident"],
+        regulars:["Daedalus","Satanic","Wind Waker","Blink Dagger"],
+        exclusives:[
+          { n:"Deadeye Flintlocks", s:"muerta_gunslinger", prio:true, lv1:false, d:"Proc Gunslinger menembakkan Dead Shot 50% damage." },
+          { n:"Veilwalker's Shroud", s:"muerta_pierce_the_veil", prio:true, lv1:true, d:"Pierce the Veil Lv.1 (+1 max lvl)." },
+          { n:"Restless Round", s:"muerta_dead_shot", prio:false, lv1:false, d:"Dead Shot memunculkan revenant mengitari lokasi 4 detik." },
+          { n:"Revenant Charm", s:"muerta_the_calling", prio:false, lv1:false, d:"The Calling tidak lagi membentuk cincin." }
+        ],
+        sharedBackup:[
+          { n:"Gatling Core", r:"Attack speed ekstrem untuk memicu Gunslinger terus-menerus." },
+          { n:"Side Gunner", r:"Tembakan otomatis tambahan sambil menghindar Wheels." },
+          { n:"Slyrak's Heart", r:"Tambahan range & splash damage." },
+          { n:"Claszureme Cloak", r:"Survival anti-burst (atau Phoenix Ash dari Flex)." }
+        ],
+        fullShared:["Slyrak's Heart","Nightsilver Glaive","Gummy Vitamin","Side Gunner","Claszureme Cloak","Gorgon's Gem","Gatling Core","Chaotic Sacrifice","Staff of the Scion","Lightning General's Hat","Frostburn Skull","Olympian Gauntlets"],
+        tip:"Simpan Pierce the Veil untuk fase kritis HP bos < 25% atau awal The Encore sambil tetap andalkan Ballista + Daedalus." },
+
+      { id:"largo", name:"Largo", slug:"largo", role:"support", tier:"S+",
+        summary:"Support/healer terkuat di MoM! Membuat tim random jauh lebih sulit wipe. Boros mana—ambil peti biru & fokus 100% support.",
+        antiques:["Telescope","Force Boots","Spell Prism","Arcanist's Armor","Trickster Cloak"],
+        regulars:["Wind Waker","Ristul's Devotion","Octarine Core","Blink Dagger"],
+        exclusives:[
+          { n:"Stomping Metronome", s:"dazzle_shadow_wave", prio:true, lv1:true, d:"Amphibian Rhapsody Lv.1 (+1 max lvl)." },
+          { n:"Bottomless Gullet", s:"pudge_dismember", prio:false, lv1:false, d:"Kill dengan Catchy Lick memberi +0.5 STR permanen (3× dari Captain)." },
+          { n:"Frogling Flippers", s:"lion_voodoo", prio:false, lv1:false, d:"Frogstomp +1% damage per 2 STR." },
+          { n:"Swan Song Score", s:"naga_siren_song_of_the_siren", prio:false, lv1:false, d:"Musuh mati terkena Croak of Genius meledak 50% sisa damage." }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier 20% Max HP + Strong Dispel tiap 22 detik." },
+          { n:"Phoenix Ash", r:"(Flex) Revive penuh + refresh semua skill heal & save." },
+          { n:"Claszureme Cloak", r:"Escape darurat 1000 MS saat posisi terjepit." },
+          { n:"Aggron's Lucky Tibia", r:"(Flex) 25% refresh skill, atau Slom Whistle (scaling STR)." }
+        ],
+        fullShared:["Oyo Malt Draught","Fundamental Threads","Claszureme Cloak","Gorgon's Gem","Slom Whistle","Circlet of the Omniscience","Explosive Boots","Shadow Priest's Chasuble","Veil of Avernus","Ball of Light","Axe","Staff of the Scion"],
+        tip:"Berdiri jauh di belakang berkat Telescope. Pakai Force Boots & Wind Waker khusus untuk menyelamatkan carry yang terjepit Wheels." },
+
+      { id:"axe", name:"Axe", slug:"axe", role:"tank", tier:"S",
+        summary:"Pure Frontliner / Aggro Tank kelas S (Bloody Banner 7s taunt). Di Cogliacci fokus bawa aura, pecahkan Casket, & selamatkan tim.",
+        antiques:["Minotaur Horn","Paladin Sword","Spell Prism","Arcanist's Armor"],
+        regulars:["Blink Dagger","Wind Waker","Ristul's Devotion","Blade Mail","Aghanim's Shard"],
+        exclusives:[
+          { n:"Bloody Banner", s:"axe_berserkers_call", prio:true, lv1:false, d:"Berserker's Call aktif 7 detik men-taunt musuh di sekitar!" },
+          { n:"Raging Rotor", s:"axe_counter_helix", prio:true, lv1:false, d:"Counter Helix bisa diaktifkan manual seharga 60 mana." },
+          { n:"Bloody Stew", s:"axe_battle_hunger", prio:false, lv1:false, d:"Battle Hunger menyembuhkan teman dalam radius 600." },
+          { n:"Executioner's Whetstone", s:"axe_culling_blade", prio:false, lv1:false, d:"+20 pure dmg per creep kill untuk Culling Blade berikutnya." }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier + Strong Dispel tiap 22s — paling klop untuk aggro tank." },
+          { n:"Oyo Malt Draught", r:"+20% Status Resistance saat menahan kerumunan mob." },
+          { n:"Phoenix Ash", r:"(Flex) Revive gratis + refresh Blink, Call, & Wind Waker." },
+          { n:"Old Pebble", r:"Armor permanen tiap stage (atau Slom Whistle)." }
+        ],
+        fullShared:["Oyo Malt Draught","Fundamental Threads","Trample Claws","Slom Whistle","Veil of Avernus","Old Pebble","Aziyog Scythe","Rigwarl's Backplate","Fishing Pole","Shadow Priest's Chasuble","Calming Mask","Nothl Spear"],
+        tip:"Jual Radiance/Battle Fury sebelum Cogliacci! Tugas utama di bos adalah bawa Ristul's Devotion, jaga posisi side nook, & pecahkan Casket." },
+
+      { id:"dark-seer", name:"Dark Seer", slug:"dark_seer", role:"caster", tier:"S",
+        summary:"Utility/caster terbaik untuk tim random. Surge + Damathryx' Belt bikin tim kiting Cogliacci sambil nge-heal!",
+        antiques:["Spell Prism","Force Boots","Arcanist's Armor","Telescope"],
+        regulars:["Octarine Core","Wind Waker","Blink Dagger","Ristul's Devotion"],
+        exclusives:[
+          { n:"Pocket Mirror", s:"dark_seer_wall_of_replica", prio:true, lv1:true, d:"Wall of Replica Lv.1 (+1 max lvl)." },
+          { n:"Damathryx' Belt", s:"dark_seer_surge", prio:true, lv1:false, d:"Surge menyembuhkan 1 HP per 10 unit jarak tempuh — super kuat saat kabur dari bos!" },
+          { n:"Ishkafel's Kaleidoscope", s:"dark_seer_ion_shell", prio:false, lv1:false, d:"Ion Shell bisa ditarget ke tanah." },
+          { n:"Quantum Knuckles", s:"dark_seer_vacuum", prio:false, lv1:false, d:"+3 INT per musuh yang ditarik Vacuum selama 12 detik." }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier + Strong Dispel otomatis." },
+          { n:"Aggron's Lucky Tibia", r:"(Flex) 25% refresh Surge & Wall of Replica!" },
+          { n:"Phoenix Ash", r:"(Flex) Nyawa ekstra + refresh cooldown." },
+          { n:"Oyo Malt Draught", r:"+20% Status Resistance saat menahan mob." }
+        ],
+        fullShared:["Oyo Malt Draught","Fundamental Threads","Trample Claws","Slom Whistle","Veil of Avernus","Old Pebble","Aziyog Scythe","Rigwarl's Backplate","Shadow Priest's Chasuble","Axe","Nishai Totem","Xin's Flame"],
+        tip:"Spam Surge ke carry random yang sedang lari dari Wheels/Balls agar mereka dapat MS maksimal + heal dari Damathryx' Belt." },
+
+      { id:"mars", name:"Mars", slug:"mars", role:"tank", tier:"S",
+        summary:"Frontliner kokoh pelindung proyektil (Bulwark + Legion Standard) & mobilitas ekstra lewat Total Rebuke.",
+        antiques:["Minotaur Horn","Paladin Sword","Spell Prism","Arcanist's Armor"],
+        regulars:["Blink Dagger","Wind Waker","Ristul's Devotion","Daedalus"],
+        exclusives:[
+          { n:"Legion Standard", s:"mars_bulwark", prio:true, lv1:false, d:"Bulwark memunculkan 4 prajurit invulnerable dalam formasi." },
+          { n:"Total Rebuke", s:"mars_gods_rebuke", prio:true, lv1:false, d:"Blink ke target & menghantam depan sekaligus belakang." },
+          { n:"Colosseum", s:"mars_arena_of_blood", prio:false, lv1:false, d:"Arena of Blood memunculkan 2 dinding konsentris." },
+          { n:"Boomstick", s:"mars_spear", prio:false, lv1:false, d:"Spear of Mars meledak 150% damage di ujung lintasan." }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier 20% Max HP + Strong Dispel." },
+          { n:"Old Pebble", r:"Scaling armor & base damage permanen." },
+          { n:"Oyo Malt Draught", r:"+20% Status Resistance." },
+          { n:"Phoenix Ash", r:"(Flex) Revive penuh + refresh cooldown." }
+        ],
+        fullShared:["Oyo Malt Draught","Fundamental Threads","Trample Claws","Slom Whistle","Veil of Avernus","Old Pebble","Aziyog Scythe","Rigwarl's Backplate","Fishing Pole","Shadow Priest's Chasuble","Calming Mask","Nothl Spear"],
+        tip:"Bawa aura tim (Ristul's/Arcanist's), pakai Total Rebuke/Blink untuk reposisi cepat, & jangan kurung teman dengan Arena." },
+
+      { id:"hoodwink", name:"Hoodwink", slug:"hoodwink", role:"carry", tier:"S",
+        summary:"Sangat lincah berkat Scurry & burst kuat dari Seed Repeater + Daedalus. HP dasar tipis—jangan lengah saat Wheels.",
+        antiques:["Ballista","Watcher's Gaze","Spell Prism","Treads of Ermacor"],
+        regulars:["Daedalus","Wind Waker","Blink Dagger","Satanic"],
+        exclusives:[
+          { n:"Seed Repeater", s:"hoodwink_acorn_shot", prio:true, lv1:false, d:"24% peluang serangan menembakkan Acorn Shot!" },
+          { n:"Squirrel Scope", s:"hoodwink_sharpshooter", prio:true, lv1:true, d:"Sharpshooter Lv.1 (+1 max lvl)." },
+          { n:"Bandit's Net", s:"hoodwink_bushwhack", prio:false, lv1:false, d:"Bushwhack menumbuhkan pohon berdurasi 9 detik." },
+          { n:"Conifer Caltrops", s:"hoodwink_scurry", prio:false, lv1:false, d:"Menanam pohon saat bergerak dengan Scurry." }
+        ],
+        sharedBackup:[
+          { n:"Side Gunner", r:"DPS otomatis tetap jalan saat lari dengan Scurry." },
+          { n:"Old Pebble", r:"Base damage mentah masuk ke Acorn Shot & Daedalus." },
+          { n:"Claszureme Cloak", r:"Anti one-shot untuk carry ber-HP tipis." },
+          { n:"Phoenix Ash", r:"(Flex) Nyawa ekstra + refresh cooldown." }
+        ],
+        fullShared:["Gummy Vitamin","Side Gunner","Claszureme Cloak","Gorgon's Gem","Trample Claws","Old Pebble","Staff of the Scion","Voodoo Staff","Yurnero's Katana","Explosive Boots","Keen Beacon","Ball of Light"],
+        tip:"Manfaatkan Scurry + Blink untuk jaga sudut dekat side nook. Jangan channeling Sharpshooter terlalu lama saat fase Balls/Wheels." },
+
+      { id:"troll-warlord", name:"Troll Warlord", slug:"troll_warlord", role:"carry", tier:"S",
+        summary:"Single-target DPS tercepat (Fervor + Battle Trance). Hati-hati: Battle Trance mengunci kontrol—jangan tekan sebelum Wheels!",
+        antiques:["Ballista","Paladin Sword","Treads of Ermacor","Watcher's Gaze"],
+        regulars:["Daedalus","Satanic","Wind Waker","Blink Dagger"],
+        exclusives:[
+          { n:"Hypnotic Salts", s:"troll_warlord_battle_trance", prio:true, lv1:true, d:"Battle Trance Lv.1 (+1 max lvl)." },
+          { n:"Rage Band", s:"troll_warlord_fervor", prio:true, lv1:false, d:"Menyimpan 50% stack Fervor saat berganti target." },
+          { n:"Berserker's Kit", s:"troll_warlord_whirling_axes_melee", prio:false, lv1:false, d:"Whirling Axes menerapkan efek Berserker's Rage." },
+          { n:"Trick Hatchets", s:"troll_warlord_whirling_axes_ranged", prio:false, lv1:false, d:"Serangan pertama di Ranged Form melempar Whirling Axe." },
+          { n:"Snowball from Cobalt", s:"tusk_snowball", prio:false, lv1:false, d:"350 AoE slow + musuh terima +10% physical damage." }
+        ],
+        sharedBackup:[
+          { n:"Old Pebble", r:"Base damage permanen dikalikan attack speed Fervor." },
+          { n:"Claszureme Cloak", r:"Survival ekstra saat kontrol terkunci Battle Trance." },
+          { n:"Slyrak's Heart", r:"Splash damage & jangkauan lebih aman di Ranged Form." },
+          { n:"Phoenix Ash", r:"(Flex) Revive penuh jika terpaksa mati saat ulti habis." }
+        ],
+        fullShared:["Slyrak's Heart","Oyo Malt Draught","Claszureme Cloak","Slom Whistle","Jaw of the Vile","Nothl Spear","Aziyog Scythe","Flightless Tachi","Old Pebble","Yurnero's Katana","Paragon's Hammer"],
+        tip:"Gunakan Ranged Form + Ballista saat arena penuh bola. Tekan Battle Trance hanya di jendela aman atau saat Wind Waker siap." },
+
+      { id:"invoker", name:"Invoker", slug:"invoker", role:"caster", tier:"S",
+        summary:"Caster paling fleksibel (Aggron's Lucky Tibia langsung di list utama!). Sun Strike Pure Damage & Alacrity tembus resist bos.",
+        antiques:["Spell Prism","Trident","Timeless Relic","Force Boots"],
+        regulars:["Octarine Core","Wind Waker","Blink Dagger","Aghanim's Scepter"],
+        exclusives:[
+          { n:"Aggron's Lucky Tibia", s:"ogre_magi_multicast", prio:true, lv1:false, d:"25% peluang refresh ability tiap cast — langsung ada di list utama Invoker!" },
+          { n:"Tarak's Triune Orb", s:"invoker_chaos_meteor", prio:true, lv1:false, d:"+2 Chaos Meteor tambahan di samping meteor utama." },
+          { n:"Sol Apex Mirror", s:"invoker_sun_strike", prio:true, lv1:false, d:"Sun Strike 2 charge, radius 200, delay 0.5 detik (Pure Damage!)." },
+          { n:"Buluphont's Aureal Halo", s:"invoker_deafening_blast", prio:false, lv1:false, d:"Deafening Blast 360 derajat." },
+          { n:"Gaster's Focusing Lens", s:"invoker_alacrity", prio:false, lv1:false, d:"+3s Alacrity & serangan jadi bola api." },
+          { n:"Sadron's Fourfold Splinter", s:"invoker_cold_snap", prio:false, lv1:false, d:"Cold Snap melontarkan es ke sekitar." }
+        ],
+        sharedBackup:[
+          { n:"Staff of the Scion", r:"Arcane Bolt otomatis tiap 1.2 detik (scaling 150% INT)." },
+          { n:"Frostburn Skull", r:"Frostbite otomatis dari magic/pure damage." },
+          { n:"Claszureme Cloak", r:"Escape darurat saat sibuk ganti orb di bos." },
+          { n:"Phoenix Ash", r:"(Flex) Nyawa ekstra + refresh semua spell." }
+        ],
+        fullShared:["Claszureme Cloak","Gorgon's Gem","Stormcrafter's Armor","Chaotic Sacrifice","Lightning General's Hat","Frostburn Skull","Staff of the Scion","Grand Magus Staff","Ultimyr Hellchains","Olympian Gauntlets"],
+        tip:"Spam Alacrity ke carry fisik terbaik tim + spam Sun Strike (Pure Damage). Jangan pakai Tornado saat carry sedang burst Cogliacci!" },
+
+      { id:"kunkka", name:"Kunkka", slug:"kunkka", role:"tank", tier:"A",
+        summary:"Frontliner peredam damage tim lewat Ghostship Rum (Captain's Wheel + Spell Prism). Single-target DPS ke bos tergolong sedang.",
+        antiques:["Spell Prism","Paladin Sword","Minotaur Horn","Arcanist's Armor"],
+        regulars:["Blink Dagger","Wind Waker","Ristul's Devotion","Daedalus"],
+        exclusives:[
+          { n:"Captain's Wheel", s:"kunkka_ghostship", prio:true, lv1:true, d:"Ghostship Lv.1 (+1 max lvl) — spam buff Rum untuk tim!" },
+          { n:"Claddish Cutlass", s:"kunkka_tidebringer", prio:true, lv1:false, d:"Tidebringer mendapat 2 charge." },
+          { n:"Tiny Boat", s:"kunkka_ghostship", prio:false, lv1:true, d:"Ghostship Lv.1." },
+          { n:"Sea Legs", s:"kunkka_x_marks_the_spot", prio:false, lv1:false, d:"Bergerak 300 unit saat X Marks the Spot memunculkan Torrent." }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier 20% Max HP + Strong Dispel tiap 22 detik." },
+          { n:"Old Pebble", r:"Base damage mentah masuk ke 2 charge Tidebringer." },
+          { n:"Claszureme Cloak", r:"Tambahan survival saat maju mukul bos." },
+          { n:"Phoenix Ash", r:"(Flex) Revive penuh + refresh Ghostship & Wind Waker." }
+        ],
+        fullShared:["Oyo Malt Draught","Strygwyr's Tooth","Claszureme Cloak","Trample Claws","Slom Whistle","Veil of Avernus","Slyrak's Heart","Axe","Explosive Boots","Old Pebble","Fishing Pole","Rigwarl's Backplate"],
+        tip:"Arahkan Ghostship melintasi tim sebelum fase Balls/Wheels. Pecahkan Casket dengan cepat memakai 2 charge Tidebringer." },
+
+      { id:"timbersaw", name:"Timbersaw", slug:"shredder", role:"tank", tier:"A",
+        summary:"Reactive Armor kebal mob & Chakram Pure Damage tembus resist bos. Arena Cogliacci minim pohon—Blink & Wind Waker mutlak wajib!",
+        antiques:["Spell Prism","Trident","Minotaur Horn","Arcanist's Armor"],
+        regulars:["Octarine Core","Blink Dagger","Wind Waker","Aghanim's Scepter","Ristul's Devotion"],
+        exclusives:[
+          { n:"Warped Saw", s:"shredder_chakram", prio:true, lv1:true, d:"Chakram Lv.1 (+1 max lvl) — Pure Damage tembus magic res bos!" },
+          { n:"Barbed Plate", s:"shredder_chakram", prio:false, lv1:true, d:"Chakram Lv.1." },
+          { n:"Lifeline Chain", s:"shredder_timber_chain", prio:false, lv1:false, d:"Timber Chain memberi barrier 100% damage selama 10 detik." },
+          { n:"Whirlwind Rig", s:"shredder_whirling_death", prio:false, lv1:false, d:"Memicu 40% Whirling Death saat mengait & tiba." }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier + Strong Dispel — bikin Timbersaw nyaris tak bisa mati." },
+          { n:"Claszureme Cloak", r:"Escape darurat saat tidak ada pohon untuk Timber Chain." },
+          { n:"Aggron's Lucky Tibia", r:"(Flex) 25% refresh skill & Chakram." },
+          { n:"Phoenix Ash", r:"(Flex) Nyawa ekstra + refresh semua cooldown." }
+        ],
+        fullShared:["Oyo Malt Draught","Claszureme Cloak","Trample Claws","Slom Whistle","Old Pebble","Axe","Veil of Avernus","Ball of Light","Voodoo Staff","Explosive Boots","Keen Beacon","Nishai Totem"],
+        tip:"Main jarak menengah dengan spam Chakram (Pure Damage). Jangan andalkan Timber Chain untuk kabur dari Wheels—pakai Blink & Wind Waker." },
+
+      { id:"kez", name:"Kez", slug:"kez", role:"carry", tier:"A",
+        summary:"Melee carry lincah dengan parry (Adept's Talon) & cleave besar. Risiko melee lebih tinggi di Cogliacci—butuh mikro rapi.",
+        antiques:["Paladin Sword","Treads of Ermacor","Slippers of the Abyss","Watcher's Gaze"],
+        regulars:["Daedalus","Satanic","Wind Waker","Blink Dagger"],
+        exclusives:[
+          { n:"Shadowhawk's Charm", s:"kez_ravens_veil", prio:true, lv1:true, d:"Raven's Veil Lv.1 (+1 max lvl)." },
+          { n:"Kraw's Old Faithful", s:"kez_raptor_dance", prio:true, lv1:true, d:"Raptor Dance Lv.1." },
+          { n:"Adept's Talon", s:"kez_shodo_sai", prio:false, lv1:false, d:"Shodo Sai bisa mem-parry segala jenis damage." },
+          { n:"Resonant Uchigatana", s:"kez_echo_slash", prio:false, lv1:false, d:"Lebar Echo Slash +10." },
+          { n:"Admiral's Cutlass", s:"kunkka_tidebringer", prio:false, lv1:false, d:"+35 + 150% STR bonus dmg & 150% cleave." }
+        ],
+        sharedBackup:[
+          { n:"Claszureme Cloak", r:"Anti-burst darurat untuk melee carry." },
+          { n:"Old Pebble", r:"Base damage & armor permanen tiap stage." },
+          { n:"Strygwyr's Tooth", r:"Sustain & kecepatan serang tambahan." },
+          { n:"Phoenix Ash", r:"(Flex) Revive penuh + refresh cooldown." }
+        ],
+        fullShared:["Oyo Malt Draught","Strygwyr's Tooth","Claszureme Cloak","Old Pebble","Jaw of the Vile","Fishing Pole","Zaru'Kina Cape","Slom Whistle","Xin's Flame","Yurnero's Katana","Gummy Vitamin"],
+        tip:"Manfaatkan parry Adept's Talon & mobilitas stance untuk keluar-masuk jarak pukul sambil tetap dekat dengan side nook." },
+
+      { id:"void-spirit", name:"Void Spirit", slug:"void_spirit", role:"caster", tier:"A",
+        summary:"Paling sulit mati di Cogliacci berkat Dissimilate & Astral Step. Build hybrid CDR + Reverberating Gloves/Daedalus agar tembus magic res bos.",
+        antiques:["Spell Prism","Trident","Treads of Ermacor","Paladin Sword"],
+        regulars:["Octarine Core","Daedalus","Wind Waker","Blink Dagger"],
+        exclusives:[
+          { n:"Dimensional Blade", s:"void_spirit_astral_step", prio:true, lv1:true, d:"Astral Step Lv.1 (+1 max lvl)." },
+          { n:"Reverberating Gloves", s:"void_spirit_resonant_pulse", prio:true, lv1:false, d:"Barrier Resonant Pulse memberi Attack Speed 50% dari nilainya." },
+          { n:"Rift Aid Kit", s:"void_spirit_dissimilate", prio:false, lv1:false, d:"Durasi fase Dissimilate 1.5 detik — sangat bagus buat dodge Wheels!" },
+          { n:"Aether Echoes", s:"void_spirit_astral_step", prio:false, lv1:true, d:"Astral Step Lv.1." }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier + Strong Dispel otomatis." },
+          { n:"Aggron's Lucky Tibia", r:"(Flex) 25% refresh Dissimilate & Resonant Pulse." },
+          { n:"Frostburn Skull", r:"Frostbite otomatis dari magic damage (atau Claszureme Cloak)." },
+          { n:"Phoenix Ash", r:"(Flex) Nyawa ekstra + refresh cooldown." }
+        ],
+        fullShared:["Slyrak's Heart","Oyo Malt Draught","Claszureme Cloak","Trample Claws","King's Pincer","Veil of Avernus","Nishai Totem","Old Pebble","Lightning General's Hat","Xin's Flame","Frostburn Skull","Staff of the Scion"],
+        tip:"Sisakan selalu 1 charge Astral Step atau Dissimilate (Rift Aid Kit) khusus untuk dodge Wheels." },
+
+      { id:"crystal-maiden", name:"Crystal Maiden", slug:"crystal_maiden", role:"support", tier:"A",
+        summary:"Baterai mana tim & save darurat Miniature Igloo. Kelemahan keras: MS paling lambat & HP rapuh—wajib Force Boots, Blink, & Wind Waker.",
+        antiques:["Telescope","Force Boots","Spell Prism","Trickster Cloak"],
+        regulars:["Wind Waker","Blink Dagger","Ristul's Devotion","Aghanim's Shard"],
+        exclusives:[
+          { n:"Arctic Coat", s:"crystal_maiden_freezing_field", prio:true, lv1:true, d:"Freezing Field Lv.1 (+1 max lvl)." },
+          { n:"Miniature Igloo", s:"crystal_maiden_frostbite", prio:true, lv1:false, d:"Frostbite +1s & bisa ditarget ke diri sendiri atau teman (save darurat!)." },
+          { n:"Frosty Locket", s:"crystal_maiden_crystal_nova", prio:false, lv1:false, d:"Crystal Nova cast range global." },
+          { n:"Chilling Cane", s:"crystal_maiden_brilliance_aura", prio:false, lv1:false, d:"Membuka toggle baru Arcane Aura." },
+          { n:"Bright Feather", s:"phoenix_sun_ray", prio:false, lv1:false, d:"Unit-target spell menembakkan beam 1000 unit." }
+        ],
+        sharedBackup:[
+          { n:"Phoenix Ash", r:"(Flex) Wajib untuk support paling lambat & rapuh." },
+          { n:"Claszureme Cloak", r:"1000 MS + invulnerable 1.5s saat kena damage." },
+          { n:"Staff of the Scion", r:"Damage otomatis gratis dari jarak jauh." },
+          { n:"Frostburn Skull", r:"Slow/root tambahan (atau Aggron's Lucky Tibia dari Flex)." }
+        ],
+        fullShared:["Claszureme Cloak","Gorgon's Gem","Stormcrafter's Armor","Chaotic Sacrifice","Frostburn Skull","Voodoo Staff","Ball of Light","Staff of the Scion","Calming Mask","Grand Magus Staff","Frogling Bell"],
+        tip:"Berdiri jauh berkat Telescope. Jangan channeling Freezing Field dekat Cogliacci tanpa perlindungan penuh." },
+
+      { id:"bex-and-bogg", name:"Bex & Bogg", slug:"bex", role:"caster", tier:"A",
+        summary:"Caster/Support hybrid kuat—Curse Whistle mengubah Shriek jadi mega-heal + 40% resist tim! Hati-hati channeling Shriek saat fase roda.",
+        antiques:["Spell Prism","Telescope","Force Boots","Arcanist's Armor"],
+        regulars:["Aghanim's Shard","Blink Dagger","Wind Waker","Octarine Core"],
+        exclusives:[
+          { n:"Engorger's Orb", s:"pangolier_gyroshell", prio:true, lv1:true, d:"The Howling Mass Lv.1 (+1 max lvl)." },
+          { n:"Curse Whistle", s:"queenofpain_scream_of_pain", prio:true, lv1:false, d:"Shriek of Shuggoth menyembuhkan teman & memberi +40% phys/magic res!" },
+          { n:"Bloated Bilesac", s:"venomancer_poison_nova", prio:false, lv1:false, d:"Cosmic Horrors meledak saat mati." },
+          { n:"Fertile Wraps", s:"enigma_demonic_conversion", prio:false, lv1:false, d:"50% spawn Cosmic Horror saat musuh mati kena Eldritch Grasp." }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier + Strong Dispel untuk menjaga posisi saat channeling." },
+          { n:"Staff of the Scion", r:"Arcane Bolt otomatis tiap 1.2 detik (scaling INT)." },
+          { n:"Frostburn Skull", r:"Frostbite otomatis saat menghasilkan magic damage." },
+          { n:"Phoenix Ash", r:"(Flex) Revive penuh (atau Aggron's Lucky Tibia untuk refresh Shriek)." }
+        ],
+        fullShared:["Oyo Malt Draught","Stormcrafter's Armor","Chaotic Sacrifice","Frostburn Skull","Ball of Light","Staff of the Scion","Veil of Avernus","Explosive Boots","Keen Beacon","Voodoo Staff","Claszureme Cloak","Shadow Priest's Chasuble"],
+        tip:"Jika dapat Curse Whistle, arahkan Shriek ke teman untuk heal & +40% resist. Simpan The Howling Mass untuk barrier darurat." },
+
+      { id:"keeper-of-the-light", name:"Keeper of the Light", slug:"keeper_of_the_light", role:"support", tier:"A",
+        summary:"Support baterai mana & CDR kelas atas (Prayer Beads + Sanctified Shroud barrier). Murni fokus support/save karena HP tipis.",
+        antiques:["Telescope","Force Boots","Spell Prism","Trickster Cloak"],
+        regulars:["Octarine Core","Wind Waker","Blink Dagger","Ristul's Devotion"],
+        exclusives:[
+          { n:"Wizard's Staff", s:"keeper_of_the_light_spirit_form", prio:true, lv1:true, d:"Spirit Form Lv.1 (+1 max lvl)." },
+          { n:"Sanctified Shroud", s:"keeper_of_the_light_blinding_light", prio:true, lv1:false, d:"Blinding Light memberi teman barrier all-damage 75%!" },
+          { n:"Prayer Beads", s:"keeper_of_the_light_chakra_magic", prio:false, lv1:false, d:"Chakra Magic memengaruhi +1 teman tambahan." },
+          { n:"Celestial Saddle", s:"keeper_of_the_light_illuminate", prio:false, lv1:false, d:"Illuminate menerapkan Solar Bind 4 detik." }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier + Strong Dispel otomatis." },
+          { n:"Phoenix Ash", r:"(Flex) Revive penuh untuk support ber-HP tipis." },
+          { n:"Aggron's Lucky Tibia", r:"(Flex) 25% refresh Chakra Magic & Blinding Light." },
+          { n:"Staff of the Scion", r:"Damage otomatis jarak jauh (atau Claszureme Cloak)." }
+        ],
+        fullShared:["Claszureme Cloak","Gorgon's Gem","Stormcrafter's Armor","Chaotic Sacrifice","Staff of the Scion","Fundamental Threads","Circlet of the Omniscience","Shadow Priest's Chasuble","Veil of Avernus","Frostburn Skull","Ball of Light","Keen Beacon"],
+        tip:"Spam Chakra Magic ke carry utama, beri barrier Blinding Light, & jaga posisi aman dengan Telescope." },
+
+      { id:"dawnbreaker", name:"Dawnbreaker", slug:"dawnbreaker", role:"tank", tier:"A",
+        summary:"Bruiser/frontliner dengan heal area konsisten (Luminosity + Solar Guardian). Hati-hati animasi Starbreaker/ulti saat fase Wheels.",
+        antiques:["Minotaur Horn","Paladin Sword","Spell Prism","Arcanist's Armor"],
+        regulars:["Ristul's Devotion","Blink Dagger","Wind Waker","Daedalus"],
+        exclusives:[
+          { n:"Data Belum Termuat (Transparan)", s:"dawnbreaker_solar_guardian", prio:false, lv1:false, d:"Data 4 Hero-Only Souvenir Dawnbreaker belum termuat di source Build 7035. Saat main, cek langsung di Crumpy: prioritaskan yang unlock Solar Guardian Lv.1 atau memperkuat heal Starbreaker/Luminosity, atau ambil Shared Fallback di bawah." }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier 20% Max HP + Strong Dispel tiap 22 detik." },
+          { n:"Phoenix Ash", r:"(Flex) Revive penuh + refresh Solar Guardian." },
+          { n:"Old Pebble", r:"Armor & base damage permanen tiap stage." },
+          { n:"Oyo Malt Draught", r:"+20% Status Resistance (atau Slom Whistle scaling STR)." }
+        ],
+        fullShared:["Oyo Malt Draught","Fundamental Threads","Trample Claws","Slom Whistle","Veil of Avernus","Old Pebble","Aziyog Scythe","Rigwarl's Backplate","Shadow Priest's Chasuble","Axe","Nishai Totem","Xin's Flame"],
+        tip:"Gunakan Celestial Hammer untuk meluncur ke side nook. Jangan mendarat Solar Guardian tepat di lintasan Wheels!" },
+
+      { id:"arc-warden", name:"Arc Warden", slug:"arc_warden", role:"carry", tier:"A",
+        summary:"Potensi DPS ganda Tempest Double + 2 charge Magnetic Field (Double Bubble). Butuh mikro rapi agar hero asli tak kena Wheels.",
+        antiques:["Ballista","Watcher's Gaze","Treads of Ermacor","Spell Prism"],
+        regulars:["Daedalus","Satanic","Wind Waker","Blink Dagger"],
+        exclusives:[
+          { n:"Attunement Core", s:"arc_warden_tempest_double", prio:true, lv1:true, d:"Tempest Double Lv.1 (+1 max lvl) — wajib!" },
+          { n:"Double Bubble", s:"arc_warden_magnetic_field", prio:true, lv1:false, d:"Magnetic Field punya 2 charge (evasion & AS untuk tim)." },
+          { n:"Flux Capacitor", s:"arc_warden_flux", prio:false, lv1:false, d:"Flux 2× AoE damage." },
+          { n:"Blastfire Wraith", s:"arc_warden_spark_wraith", prio:false, lv1:false, d:"Spark Wraith menjadi pasif." }
+        ],
+        sharedBackup:[
+          { n:"Gatling Core", r:"Attack speed ekstrem untuk hero asli & Tempest Double." },
+          { n:"Side Gunner", r:"Tembakan otomatis tambahan sambil fokus mikro." },
+          { n:"Slyrak's Heart", r:"Splash damage & jangkauan lebih aman." },
+          { n:"Old Pebble", r:"Base damage permanen (atau Phoenix Ash dari Flex)." }
+        ],
+        fullShared:["Gatling Core","Flightless Tachi","Slyrak's Heart","Shodo Tanto","Lightning General's Hat","Ball of Light","Ultimyr Hellchains","King's Pincer","Side Gunner","Frostburn Skull","Old Pebble","Keen Beacon"],
+        tip:"Parkir hero asli dekat side nook dan gunakan Tempest Double untuk menembak bos / memecahkan Casket + 2× Wind Waker." },
+
+      { id:"marci", name:"Marci", slug:"marci", role:"tank", tier:"B+",
+        summary:"Buff lifesteal Sidekick sangat membantu carry fisik, plus mobilitas Rebound. Jangkauan melee pendek rawan di fase Wheels.",
+        antiques:["Paladin Sword","Minotaur Horn","Treads of Ermacor","Watcher's Gaze"],
+        regulars:["Daedalus","Satanic","Wind Waker","Blink Dagger","Ristul's Devotion"],
+        exclusives:[
+          { n:"Data Belum Termuat (Transparan)", s:"marci_unleash", prio:false, lv1:false, d:"Data 4 Hero-Only Souvenir Marci belum termuat di source Build 7035. Saat main, prioritaskan yang unlock Unleash Lv.1 atau memperkuat Bodyguard/Sidekick lifesteal, atau langsung ambil Shared Fallback di bawah." }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier + Strong Dispel tiap 22 detik." },
+          { n:"Old Pebble", r:"Armor & base damage permanen tiap stage." },
+          { n:"Phoenix Ash", r:"(Flex) Nyawa ekstra + refresh Unleash." },
+          { n:"Claszureme Cloak", r:"Anti-burst darurat (atau Oyo Malt Draught)." }
+        ],
+        fullShared:["Oyo Malt Draught","Fundamental Threads","Gummy Vitamin","Aziyog Scythe","Veil of Avernus","Nothl Spear","Jaw of the Vile","Zaru'Kina Cape","Flightless Tachi","Old Pebble","Axe","Slom Whistle"],
+        tip:"Pasang Sidekick ke carry fisik terbaik tim. Simpan Rebound atau Blink untuk loncat ke side nook saat bos angkat kaki." },
+
+      { id:"techies", name:"Techies", slug:"techies", role:"caster", tier:"B",
+        summary:"Phoenix Ash langsung ada di list utama Techies! Namun mayoritas damage magic melambat di Cogliacci Puppet King.",
+        antiques:["Spell Prism","Timeless Relic","Trident","Force Boots"],
+        regulars:["Octarine Core","Wind Waker","Blink Dagger","Aghanim's Shard"],
+        exclusives:[
+          { n:"Bombastic Ordnance", s:"techies_land_mines", prio:true, lv1:true, d:"Proximity Mines Lv.1 (+1 max lvl)." },
+          { n:"Phoenix Ash", s:"phoenix_ash", isItem:true, prio:true, lv1:false, d:"Revive 1×/stage full HP/Mana — langsung di list utama Techies!" },
+          { n:"Cluster Charge", s:"techies_sticky_bomb", prio:false, lv1:false, d:"Sticky Bomb pecah menjadi 2 bom tambahan." },
+          { n:"Spare Coil", s:"techies_reactive_tazer", prio:false, lv1:false, d:"Reactive Tazer +200 radius & shock berkala." },
+          { n:"Medic Spring", s:"techies_suicide", prio:false, lv1:false, d:"Memperkuat utilitas Blast Off!" }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier + Strong Dispel otomatis." },
+          { n:"Aggron's Lucky Tibia", r:"(Flex) 25% refresh Mines & Tazer." },
+          { n:"Frostburn Skull", r:"Frostbite otomatis dari ledakan magic." },
+          { n:"Staff of the Scion", r:"Arcane Bolt otomatis (atau Claszureme Cloak)." }
+        ],
+        fullShared:["Claszureme Cloak","Gorgon's Gem","Slom Whistle","Staff of the Scion","Veil of Avernus","Xin's Flame","Keen Beacon","Voodoo Staff","Trample Claws","Frogling Bell","Frostburn Skull"],
+        tip:"Tanam mines di titik spawn bos sebelum mulai. Jangan Blast Off! sembarangan saat HP bos < 25%." },
+
+      { id:"venomancer", name:"Venomancer", slug:"venomancer", role:"caster", tier:"B+",
+        summary:"Enak di difficulty awal, tapi DoT magic melambat di Puppet King & Ward cepat hancur kena AoE bos. Fokus utility slow & aura tim.",
+        antiques:["Spell Prism","Telescope","Force Boots","Trident"],
+        regulars:["Octarine Core","Wind Waker","Blink Dagger","Ristul's Devotion"],
+        exclusives:[
+          { n:"Spiteblood Gland", s:"venomancer_noxious_plague", prio:true, lv1:true, d:"Noxious Plague Lv.1 (+1 max lvl)." },
+          { n:"Serpent Locket", s:"venomancer_poison_sting", prio:true, lv1:false, d:"Serangan teman di bawah Snakekiss meledakkan 40% sisa damage Poison!" },
+          { n:"Nesting Urn", s:"venomancer_plague_ward", prio:false, lv1:false, d:"Menggabungkan Plague Ward jadi Greater Plague Ward." },
+          { n:"Miasma Fang", s:"venomancer_venomous_gale", prio:false, lv1:false, d:"Kill Venomous Gale memicu Poison Nova." }
+        ],
+        sharedBackup:[
+          { n:"Frostburn Skull", r:"Frostbite otomatis dari seluruh DoT magic." },
+          { n:"Staff of the Scion", r:"Arcane Bolt otomatis tiap 1.2 detik." },
+          { n:"Claszureme Cloak", r:"Escape darurat untuk hero tanpa mobilitas." },
+          { n:"Phoenix Ash", r:"(Flex) Revive penuh (atau Chaotic Sacrifice)." }
+        ],
+        fullShared:["Fundamental Threads","Gummy Vitamin","Side Gunner","Claszureme Cloak","Gorgon's Gem","Chaotic Sacrifice","Frostburn Skull","Frogling Bell","Staff of the Scion","Keen Beacon","Circlet of the Omniscience","Ultimyr Hellchains"],
+        tip:"Bawa Ristul's Devotion + Telescope. Jangan taruh Plague Ward di mulut side nook agar tidak mem-bodyblock teman!" },
+
+      { id:"spirit-breaker", name:"Spirit Breaker", slug:"spirit_breaker", role:"tank", tier:"B",
+        summary:"Tahan status (Bulldoze) & sustain mandiri (Heavy Dice). Charge di arena bos rawan menabrak Spotlight/Wheels.",
+        antiques:["Minotaur Horn","Paladin Sword","Spell Prism","Arcanist's Armor"],
+        regulars:["Ristul's Devotion","Blink Dagger","Wind Waker","Octarine Core"],
+        exclusives:[
+          { n:"Planeshifting Gauntlets", s:"spirit_breaker_nether_strike", prio:true, lv1:true, d:"Nether Strike Lv.1 (+1 max lvl)." },
+          { n:"Heavy Dice", s:"spirit_breaker_greater_bash", prio:true, lv1:false, d:"Greater Bash menyembuhkan 50% damage yang dihasilkan!" },
+          { n:"Frenzied Whistle", s:"spirit_breaker_charge_of_darkness", prio:false, lv1:false, d:"Auto-recast Charge (hati-hati di ruang bos!)." },
+          { n:"Imperator's Regalia", s:"spirit_breaker_bulldoze", prio:false, lv1:false, d:"Spawn Spirit Clone tiap 600 unit saat Bulldoze." }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier 20% Max HP + Strong Dispel." },
+          { n:"Old Pebble", r:"Armor & base damage permanen." },
+          { n:"Oyo Malt Draught", r:"Stack Status Resistance bersama Bulldoze." },
+          { n:"Phoenix Ash", r:"(Flex) Revive penuh (atau Trample Claws)." }
+        ],
+        fullShared:["Oyo Malt Draught","Claszureme Cloak","Slom Whistle","Zaru'Kina Cape","Veil of Avernus","Old Pebble","Axe","Rigwarl's Backplate","Explosive Boots","Trample Claws","Jaw of the Vile","King's Pincer"],
+        tip:"Fokus bawa aura Ristul's/Arcanist's, aktifkan Bulldoze sebelum kena proyektil, & hindari Charge sembarangan saat Wheels." },
+
+      { id:"ursa", name:"Ursa", slug:"ursa", role:"carry", tier:"B+",
+        summary:"Single-target Fury Swipes sangat sakit + Enrage 80% dmg reduction. Wave clear awal lambat & jarak pukul melee berisiko di bos.",
+        antiques:["Paladin Sword","Minotaur Horn","Treads of Ermacor","Watcher's Gaze"],
+        regulars:["Daedalus","Satanic","Blink Dagger","Wind Waker","Aghanim's Scepter"],
+        exclusives:[
+          { n:"Rampage Paws", s:"ursa_enrage", prio:true, lv1:true, d:"Enrage Lv.1 (+1 max lvl) — survival utama di bos!" },
+          { n:"Sharp Shredders", s:"ursa_overpower", prio:true, lv1:false, d:"Kill me-refresh durasi Overpower." },
+          { n:"Dirty Claws", s:"ursa_earthshock", prio:false, lv1:false, d:"Earthshock menerapkan Fury Swipes + magic dmg." },
+          { n:"Bear Scout's Sash", s:"ursa_fury_swipes", prio:false, lv1:false, d:"Memanggil 3 anak beruang invulnerable 10 detik." },
+          { n:"Azwraith's Spear", s:"phantom_lancer_juxtapose", prio:false, lv1:false, d:"40% peluang memunculkan ilusi saat menyerang." }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier + Strong Dispel agar bisa terus menempel bos." },
+          { n:"Old Pebble", r:"Armor & base damage permanen." },
+          { n:"Oyo Malt Draught", r:"+20% Status Resistance bersama Enrage." },
+          { n:"Phoenix Ash", r:"(Flex) Revive penuh + refresh Enrage & Satanic." }
+        ],
+        fullShared:["Yurnero's Katana","Aziyog Scythe","Jaw of the Vile","Slyrak's Heart","Flightless Tachi","Old Pebble","Fishing Pole","Veil of Avernus","Zaru'Kina Cape","Axe","Oyo Malt Draught"],
+        tip:"Jual Battle Fury sebelum Cogliacci jika sempat beli untuk farming wave. Simpan Enrage & Satanic untuk The Encore." },
+
+      { id:"dazzle", name:"Dazzle", slug:"dazzle", role:"support", tier:"A",
+        summary:"Pure Support/Saver (Shallow Grave + Dezun Charm). Tidak punya DPS pribadi—100% fokus jaga nyawa carry utama tim.",
+        antiques:["Telescope","Force Boots","Spell Prism","Trickster Cloak"],
+        regulars:["Wind Waker","Octarine Core","Blink Dagger","Ristul's Devotion"],
+        exclusives:[
+          { n:"Nothl Sigil", s:"dazzle_bad_juju", prio:true, lv1:true, d:"Nothl Projection Lv.1 (+1 max lvl)." },
+          { n:"Dezun Charm", s:"dazzle_shadow_wave", prio:true, lv1:false, d:"Shadow Wave memberi physical barrier 10× stack Weave." },
+          { n:"Gravedigger's Cloak", s:"dazzle_shallow_grave", prio:false, lv1:false, d:"Shallow Grave menyembuhkan 1% max HP per kill." },
+          { n:"Hexbloom Orchid", s:"dazzle_poison_touch", prio:false, lv1:false, d:"25% peluang +100 phys dmg ke target Poison Touch." }
+        ],
+        sharedBackup:[
+          { n:"Phoenix Ash", r:"(Flex) Wajib agar Dazzle tidak mati duluan sebelum nge-Grave." },
+          { n:"Aggron's Lucky Tibia", r:"(Flex) 25% peluang refresh Shallow Grave & Shadow Wave!" },
+          { n:"Claszureme Cloak", r:"Escape darurat 1000 MS saat dikejar bola/roda." },
+          { n:"Chaotic Sacrifice", r:"Utilitas tambahan (atau Shopkeeper's Favor dari Flex)." }
+        ],
+        fullShared:["Claszureme Cloak","Gorgon's Gem","Stormcrafter's Armor","Chaotic Sacrifice","Aiushtha's Pendant","Zaru'Kina Cape","Voodoo Staff","Fundamental Threads","Circlet of the Omniscience","Frogling Bell","Paragon's Hammer","Lightning General's Hat"],
+        tip:"Berdiri jauh berkat Telescope dan fokus 100% menyelamatkan carry dengan Shallow Grave, Force Boots, & Wind Waker." },
+
+      { id:"mirana", name:"Mirana", slug:"mirana", role:"carry", tier:"C+",
+        summary:"Hero berat di Puppet King karena base damage rendah. Kunci tamatnya di Moonstrider Saddle (invulnerable saat Leap) + Ballista/Daedalus.",
+        antiques:["Ballista","Watcher's Gaze","Treads of Ermacor","Elven Tunic"],
+        regulars:["Daedalus","Satanic","Wind Waker","Blink Dagger"],
+        exclusives:[
+          { n:"Moonstrider Saddle", s:"mirana_leap", prio:true, lv1:false, d:"Kebal debuff & damage selama Leap — penyelamat fase Wheels!" },
+          { n:"Sunburst Quiver", s:"mirana_invis", prio:false, lv1:true, d:"Solar Flare Lv.1 (+1 max lvl)." },
+          { n:"Moonlit Fletching", s:"mirana_arrow", prio:false, lv1:false, d:"+3% Arrow dmg permanen per kill Captain/Boss." },
+          { n:"Starcaller's Sight", s:"mirana_starfall", prio:false, lv1:false, d:"Starstorm channeling 800 range." }
+        ],
+        sharedBackup:[
+          { n:"Gatling Core", r:"Sangat krusial untuk mendongkrak DPS Mirana yang rendah." },
+          { n:"Side Gunner", r:"DPS otomatis tambahan saat lari & Leap." },
+          { n:"Slyrak's Heart", r:"Tambahan range & splash damage untuk clear wave." },
+          { n:"Old Pebble", r:"Base damage permanen sejak awal (atau Claszureme Cloak)." }
+        ],
+        fullShared:["Slyrak's Heart","Nightsilver Glaive","Side Gunner","Claszureme Cloak","Gatling Core","Olympian Gauntlets","Paragon's Hammer","Xin's Flame","Zaru'Kina Cape","King's Pincer","Old Pebble","Frostburn Skull"],
+        tip:"Sisakan minimal 1 charge Leap khusus melompati Wheels ke ceruk aman. Hindari Paragon's Hammer & Nightsilver Glaive!" },
+
+      { id:"windranger", name:"Windranger", slug:"windrunner", role:"carry", tier:"C+",
+        summary:"Wave clear awal lemah & bergantung item, tapi Bladed Fletchettes (global Windrun untuk seluruh tim!) sangat berharga di Cogliacci.",
+        antiques:["Ballista","Watcher's Gaze","Treads of Ermacor","Spell Prism"],
+        regulars:["Daedalus","Satanic","Wind Waker","Blink Dagger"],
+        exclusives:[
+          { n:"Bladed Fletchettes", s:"windrunner_windrun", prio:true, lv1:false, d:"Windrun menjadi aura global untuk SEMUA teman satu tim!" },
+          { n:"Scattering Prism", s:"windrunner_focusfire", prio:true, lv1:false, d:"Focus Fire bisa self-cast jadi Whirlwind AoE." },
+          { n:"Sunbreeze Twine", s:"windrunner_shackleshot", prio:false, lv1:false, d:"+20% damage per target Shackleshot." },
+          { n:"Behemoth's Sinew", s:"windrunner_powershot", prio:false, lv1:false, d:"+8 damage Powershot permanen jika Elite/Captain/Boss mati." }
+        ],
+        sharedBackup:[
+          { n:"Side Gunner", r:"Tembakan otomatis tambahan sambil kiting dengan Windrun." },
+          { n:"Slyrak's Heart", r:"Bantu menutup kelemahan wave clear awal Windranger." },
+          { n:"Phoenix Ash", r:"(Flex) Nyawa ekstra karena Wheels tetap menembus Windrun." },
+          { n:"Strygwyr's Tooth", r:"Sustain & kecepatan serang tambahan." }
+        ],
+        fullShared:["Slyrak's Heart","Side Gunner","Flightless Tachi","Shodo Tanto","Lightning General's Hat","Olympian Gauntlets","Ultimyr Hellchains","King's Pincer","Explosive Boots","Nightsilver Glaive","Chaotic Sacrifice","Strygwyr's Tooth"],
+        tip:"Buru Ballista + Daedalus secepatnya. Aktifkan Bladed Fletchettes untuk memberi MS & evasion ke seluruh party saat fase Wheels." },
+
+      { id:"oracle", name:"Oracle", slug:"oracle", role:"support", tier:"B",
+        summary:"Sulit tapi sangat berguna bila paham timing. Fokus 100% Saver (False Promise + Force Boots)—JANGAN salah disarm carry fisik sendiri!",
+        antiques:["Telescope","Force Boots","Spell Prism","Trickster Cloak"],
+        regulars:["Wind Waker","Octarine Core","Blink Dagger","Ristul's Devotion"],
+        exclusives:[
+          { n:"False Prophet's Manuscripts", s:"oracle_false_promise", prio:true, lv1:true, d:"False Promise Lv.1 — wajib buat save carry!" },
+          { n:"Flameweaver's Spark", s:"oracle_purifying_flames", prio:true, lv1:false, d:"Cast skill lain otomatis memicu 90% Purifying Flames." },
+          { n:"Fatespinner's Threads", s:"oracle_fates_edict", prio:false, lv1:false, d:"Memantulkan 300% magic damage yang ditahan Fate's Edict." },
+          { n:"Wheel of Fortune", s:"oracle_fortunes_end", prio:false, lv1:false, d:"Fortune's End 35% peluang 400% crit." }
+        ],
+        sharedBackup:[
+          { n:"Veil of Avernus", r:"Barrier + Strong Dispel otomatis untuk Oracle." },
+          { n:"Phoenix Ash", r:"(Flex) Revive penuh + refresh False Promise." },
+          { n:"Aggron's Lucky Tibia", r:"(Flex) 25% peluang refresh False Promise & heal!" },
+          { n:"Claszureme Cloak", r:"Escape darurat (atau Staff of the Scion)." }
+        ],
+        fullShared:["Claszureme Cloak","Gorgon's Gem","Stormcrafter's Armor","Chaotic Sacrifice","Staff of the Scion","Fundamental Threads","Circlet of the Omniscience","Frogling Bell","Shadow Priest's Chasuble","Veil of Avernus","Frostburn Skull","Grand Magus Staff"],
+        tip:"Berdiri jauh di pinggir arena berkat Telescope. Simpan False Promise + Purifying Flames untuk carry yang terkena Wheels." }
+    ];
+
+    // =========================================================================
+    // 5. STATE & LOCALSTORAGE (SNIPER PRE-CHECKED 1/31)
+    // =========================================================================
+    const KEY_HEROES = 'mom_pk_progress_v4';
+    const KEY_SPLIT  = 'mom_party_split_v4';
+
+    let clearedHeroes = (() => {
+      const raw = localStorage.getItem(KEY_HEROES);
+      if (raw === null) {
+        const init = ['sniper'];
+        localStorage.setItem(KEY_HEROES, JSON.stringify(init));
+        return init;
+      }
+      try { return JSON.parse(raw); } catch { return ['sniper']; }
+    })();
+
+    let partySplitState = (() => {
+      try { return JSON.parse(localStorage.getItem(KEY_SPLIT) || '{}'); } catch { return {}; }
+    })();
+
+    let fRole = 'ALL', fTier = 'ALL', fStatus = 'ALL', fHeroQ = '';
+    let fFbRole = 'ALL', fFbQ = '';
+    let fACat = 'ALL', fAntQ = '';
+    let activeModalId = null;
+    let resetTimer = null;
+
+    function persist() {
+      localStorage.setItem(KEY_HEROES, JSON.stringify(clearedHeroes));
+      localStorage.setItem(KEY_SPLIT, JSON.stringify(partySplitState));
+      updateHeaderProgress();
+    }
+
+    function updateHeaderProgress() {
+      const hc = clearedHeroes.length;
+      document.getElementById('hdr-hero-count').textContent = `${hc} / 31`;
+      document.getElementById('hdr-hero-bar').style.width = `${Math.round((hc / 31) * 100)}%`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function exportProgress() {
+      const names = HEROES.filter(h => clearedHeroes.includes(h.id)).map(h => h.name);
+      const text = `Midway of Madness Puppet King (${names.length}/31): ${names.join(', ')}`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('✓ Progress disalin ke clipboard!'); }
+      catch { showToast('Gagal menyalin progress.'); }
+      document.body.removeChild(ta);
+    }
+
+    function handleResetProgress() {
+      const btn = document.getElementById('btn-reset-progress');
+      if (!btn.classList.contains('confirming')) {
+        btn.classList.add('confirming');
+        btn.textContent = 'Yakin Reset?';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          btn.classList.remove('confirming');
+          btn.textContent = '↺ Reset';
+        }, 3500);
+        return;
+      }
+      clearTimeout(resetTimer);
+      btn.classList.remove('confirming');
+      btn.textContent = '↺ Reset';
+      clearedHeroes = ['sniper'];
+      persist();
+      renderHeroes();
+      if (activeModalId) openHeroModal(activeModalId);
+      showToast('↺ Progress direset ke Sniper (1/31).');
+    }
+
+    function tierClass(t) {
+      if (t === 'S+') return 'tier-Splus';
+      if (t === 'S')  return 'tier-S';
+      if (t === 'A')  return 'tier-A';
+      if (t.startsWith('B')) return 'tier-B';
+      return 'tier-C';
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`panel-${tab}`).classList.add('active');
+      document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('active');
+    }
+
+    // =========================================================================
+    // 6. TAB 1: RENDER 31 HEROES
+    // =========================================================================
+    function renderHeroes() {
+      const grid = document.getElementById('hero-grid');
+      const empty = document.getElementById('hero-empty');
+      const q = fHeroQ.toLowerCase().trim();
+
+      const list = HEROES.filter(h => {
+        const done = clearedHeroes.includes(h.id);
+        if (fRole !== 'ALL' && h.role !== fRole) return false;
+        if (fTier !== 'ALL') {
+          if (fTier === 'B' && !h.tier.startsWith('B')) return false;
+          if (fTier === 'C' && !h.tier.startsWith('C')) return false;
+          if (fTier !== 'B' && fTier !== 'C' && h.tier !== fTier) return false;
+        }
+        if (fStatus === 'DONE' && !done) return false;
+        if (fStatus === 'TODO' && done) return false;
+        if (q) {
+          const exStr = h.exclusives.map(e => `${e.n} ${e.d}`).join(' ');
+          const bkStr = h.sharedBackup.map(b => `${b.n} ${b.r}`).join(' ');
+          const blob = `${h.name} ${h.role} ${ROLE_LABELS[h.role].label} ${h.summary} ${h.antiques.join(' ')} ${exStr} ${bkStr} ${h.fullShared.join(' ')}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('hero-count-label').textContent = `Menampilkan ${list.length} dari 31 hero`;
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      grid.innerHTML = list.map(h => {
+        const done = clearedHeroes.includes(h.id);
+        const rl = ROLE_LABELS[h.role];
+        const ant = ANTIQUES[h.antiques[0]];
+        const topEx = h.exclusives[0];
+        const topBk = h.sharedBackup[0];
+
+        return `
+          <article class="hero-card accent-${h.role} ${done ? 'is-done' : ''}" onclick="openHeroModal('${h.id}')">
+            <div>
+              <div class="hero-card-head">
+                <div class="hero-card-id">
+                  ${renderHeroPortrait(h.slug, h.name, false)}
+                  <div style="min-width:0;">
+                    <h3 class="hero-name">${h.name}</h3>
+                    <span class="role-badge role-${h.role}">${rl.icon} ${rl.label}</span>
+                  </div>
+                </div>
+                <span class="tier-badge ${tierClass(h.tier)}" title="Tier objektif di rolenya">${h.tier}</span>
+              </div>
+              <p class="hero-summary" style="margin-top:9px;">${h.summary}</p>
+              <div class="mini-icons-row" style="margin-top:10px;">
+                ${ant ? `<div class="mini-chip" title="Antique #1: ${escAttr(ant.name)}">${renderItemIcon(ant.slug, ant.name, 20, true)}<span>${ant.name}</span></div>` : ''}
+                ${topEx && !topEx.n.startsWith('Data') ? `<div class="mini-chip souv" title="Exclusive #1: ${escAttr(topEx.n)}">${renderSouvenirIcon(topEx.s, topEx.n, 22, !!topEx.isItem)}<span>${topEx.n}</span></div>` : ''}
+                ${topBk ? `<div class="mini-chip backup" title="Backup Shared #1: ${escAttr(topBk.n)}">${getSharedIcon(topBk.n, 22)}<span>${topBk.n}</span></div>` : ''}
+              </div>
+            </div>
+            <div class="hero-card-footer">
+              <span class="card-link-hint">Detail &amp; Backup Souvenir ➔</span>
+              <button type="button" class="btn-check ${done ? 'done' : ''}" onclick="event.stopPropagation(); toggleHero('${h.id}')">
+                ${done ? '✓ Tamat' : '○ Tandai'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleHero(id) {
+      if (clearedHeroes.includes(id)) clearedHeroes = clearedHeroes.filter(x => x !== id);
+      else clearedHeroes.push(id);
+      persist();
+      renderHeroes();
+      if (activeModalId === id) openHeroModal(id);
+    }
+
+    // =========================================================================
+    // 7. HERO DETAIL MODAL (WITH BACKUP SHARED & FLEX SOUVENIR SECTION)
+    // =========================================================================
+    function openHeroModal(id) {
+      const h = HEROES.find(x => x.id === id);
+      if (!h) return;
+      activeModalId = id;
+      const done = clearedHeroes.includes(h.id);
+      const rl = ROLE_LABELS[h.role];
+
+      document.getElementById('modal-header').innerHTML = `
+        <div style="display:flex; align-items:center; gap:14px; min-width:0;">
+          ${renderHeroPortrait(h.slug, h.name, true)}
+          <div style="min-width:0;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:5px;">
+              <h2 style="font-family:var(--font-display); font-size:1.35rem; color:#fff;">${h.name}</h2>
+              <span class="role-badge role-${h.role}">${rl.icon} ${rl.label}</span>
+              <span class="tier-badge ${tierClass(h.tier)}">Tier ${h.tier} di Rolenya</span>
+            </div>
+            <p style="font-size:0.8rem; color:var(--text-muted);">${h.summary}</p>
+          </div>
+        </div>
+        <button class="btn-close" onclick="closeHeroModal()" aria-label="Tutup">✕</button>
+      `;
+
+      const exclHTML = h.exclusives.map(e => `
+        <div class="souv-card-mini excl">
+          ${renderSouvenirIcon(e.s, e.n, 42, !!e.isItem)}
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:3px;">
+              <strong style="font-size:0.86rem; color:var(--gold-light);">${e.n}</strong>
+              ${e.prio ? `<span class="pill-prio">★ PRIORITAS</span>` : ''}
+              ${e.lv1 ? `<span class="pill-lv1">LV.1 UNLOCK</span>` : ''}
+            </div>
+            <p style="font-size:0.76rem; color:var(--text-muted); line-height:1.45;">${e.d}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const backupHTML = h.sharedBackup.map((b, idx) => `
+        <div class="souv-card-mini" style="border-color:rgba(16,185,129,0.4);">
+          ${getSharedIcon(b.n, 38)}
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; align-items:center; gap:6px; margin-bottom:3px;">
+              <span class="rank-pill">#${idx + 1}</span>
+              <strong style="font-size:0.84rem; color:#a7f3d0;">${b.n}</strong>
+            </div>
+            <p style="font-size:0.75rem; color:var(--text-muted); line-height:1.4;">${b.r}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const fullSharedHTML = h.fullShared.map(sn => `
+        <span class="shared-chip">${getSharedIcon(sn, 20)}${sn}</span>
+      `).join('');
+
+      const antiquesHTML = h.antiques.map(aName => {
+        const a = ANTIQUES[aName];
+        if (!a) return '';
+        return `
+          <div class="antique-detail-row">
+            ${renderItemIcon(a.slug, a.name, 42, true)}
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-bottom:4px;">
+                <strong style="color:var(--gold-light); font-size:0.93rem;">${a.name}</strong>
+                <span style="font-size:0.71rem; font-weight:700; padding:2px 7px; border-radius:6px; background:rgba(212,163,83,0.18); color:var(--gold-light);">${a.gold}</span>
+                <span style="font-size:0.69rem; padding:2px 7px; border-radius:6px; background:rgba(245,158,11,0.14); color:#fcd34d;">${a.pool}</span>
+              </div>
+              <p style="font-size:0.78rem; color:var(--text-main); margin-bottom:7px;">${a.effect}</p>
+              <div class="recipe-box">
+                <div style="font-size:0.72rem; color:#7dd3fc; font-weight:700;">Komponen Awal &amp; Resep (${a.scroll}):</div>
+                <div class="comp-row">
+                  ${a.comps.map(c => `<span class="comp-chip">${renderItemIcon(c.s, c.n, 18, false)}${c.n}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const regularsHTML = h.regulars.map(rKey => {
+        const r = REG_ITEMS[rKey] || { n:rKey, s:"recipe", wajib:false, note:"Core pendukung" };
+        return `
+          <div class="regular-chip ${r.wajib ? 'wajib' : ''}">
+            ${renderItemIcon(r.s, r.n, 30, false)}
+            <div>
+              <div style="font-size:0.8rem; font-weight:700; color:${r.wajib ? '#fecdd3' : '#fff'};">${r.n}</div>
+              <div style="font-size:0.69rem; color:var(--text-muted);">${r.note}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('modal-body').innerHTML = `
+        <div>
+          <div class="modal-section-title">🎭 Hero-Only Souvenirs (Build 7035)</div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:9px;">
+            ${exclHTML}
+          </div>
+        </div>
+
+        <div class="backup-highlight-box">
+          <div class="modal-section-title" style="color:#6ee7b7; margin-bottom:4px;">🆘 Backup Shared &amp; Flex Souvenir (Jika Exclusive Jelek)</div>
+          <p style="font-size:0.76rem; color:var(--text-muted);">Urutan prioritas terbaik dari 12-Shared Pool ${h.name} &amp; Universal Flex Pool:</p>
+          <div class="backup-grid">${backupHTML}</div>
+          <div style="margin-top:10px; font-size:0.71rem; color:var(--text-dim); font-weight:700;">Seluruh Shared Pool (${h.fullShared.length}):</div>
+          <div class="shared-chips-wrap">${fullSharedHTML}</div>
+        </div>
+
+        <div>
+          <div class="modal-section-title">📜 Antique Prioritas &amp; Item Awal</div>
+          ${antiquesHTML}
+        </div>
+
+        <div>
+          <div class="modal-section-title">🛡️ Item Reguler Wajib (Puppet King &amp; Insanity)</div>
+          <div class="regular-items-wrap">${regularsHTML}</div>
+        </div>
+
+        <div class="analysis-box">
+          <strong style="color:var(--gold-light);">🤡 Tips Cogliacci &amp; The Encore (${rl.label}):</strong> ${h.tip}
+        </div>
+      `;
+
+      document.getElementById('modal-footer').innerHTML = `
+        <button class="btn-primary" onclick="toggleHero('${h.id}')">
+          ${done ? '✓ Sudah Tamat Puppet King (Klik Batal)' : '🏆 Tandai Tamat Puppet King'}
+        </button>
+        <button class="btn-secondary" onclick="closeHeroModal()">Tutup (ESC)</button>
+      `;
+
+      document.getElementById('hero-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeHeroModal() {
+      document.getElementById('hero-modal').classList.remove('open');
+      document.body.style.overflow = '';
+      activeModalId = null;
+    }
+
+    document.getElementById('hero-modal').addEventListener('click', e => {
+      if (e.target.id === 'hero-modal') closeHeroModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && activeModalId) closeHeroModal();
+    });
+
+    // =========================================================================
+    // 8. TAB 2: RENDER SHARED SOUVENIR FALLBACK
+    // =========================================================================
+    function renderFallbackTab() {
+      document.getElementById('top5-fallback-grid').innerHTML = TOP5_FALLBACKS.map(t => `
+        <div class="top5-card">
+          <div class="top5-head">
+            ${getSharedIcon(t.name, 44)}
+            <div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="rank-pill">${t.rank}</span>
+                <strong style="color:var(--gold-light); font-size:0.9rem;">${t.name}</strong>
+              </div>
+              <div style="font-size:0.7rem; color:#7dd3fc; font-weight:600; margin-top:2px;">${t.count}</div>
+            </div>
+          </div>
+          <p style="font-size:0.77rem; color:var(--text-main);">${t.effect}</p>
+          <p style="font-size:0.74rem; color:#6ee7b7;"><strong>Kapan ambil:</strong> ${t.when}</p>
+        </div>
+      `).join('');
+
+      const q = fFbQ.toLowerCase().trim();
+      const roles = ['carry','tank','support','caster'].filter(r => fFbRole === 'ALL' || fFbRole === r);
+
+      document.getElementById('role-fallback-grid').innerHTML = roles.map(r => {
+        const cfg = ROLE_FALLBACK_MATRIX[r];
+        const items = cfg.items.filter(it => !q || `${it.name} ${it.why}`.toLowerCase().includes(q));
+        return `
+          <div class="role-fb-col ${r}">
+            <h3 style="font-family:var(--font-display); font-size:1.02rem; color:#fff;">${cfg.title}</h3>
+            ${items.map((it, idx) => `
+              <div class="fb-item-row">
+                ${getSharedIcon(it.name, 36)}
+                <div style="min-width:0;">
+                  <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
+                    <span class="rank-pill">#${idx + 1}</span>
+                    <strong style="font-size:0.84rem; color:var(--gold-light);">${it.name}</strong>
+                  </div>
+                  <p style="font-size:0.75rem; color:var(--text-muted); line-height:1.42;">${it.why}</p>
+                </div>
+              </div>
+            `).join('') || `<p style="font-size:0.78rem; color:var(--text-dim);">Tidak ada kecocokan pencarian.</p>`}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. TAB 3: RENDER ANTIQUES & PARTY SPLIT
+    // =========================================================================
+    function renderAntiquesTab() {
+      const splitItems = [
+        { id:'ristul', name:"Ristul's Devotion", slug:"ristuls_devotion", owner:"Tank / Support", isAnt:false, desc:"1×/tim — Aura lifesteal & damage untuk seluruh party." },
+        { id:'watcher', name:"Watcher's Gaze", slug:"watchers_gaze", owner:"Carry / Physical Core", isAnt:true, desc:"1×/tim — -8 Armor & +25% physical dmg ke bos." },
+        { id:'arcanist', name:"Arcanist's Armor", slug:"arcanists_armor", owner:"Tank / Frontliner", isAnt:true, desc:"1×/tim — Mega Shield 425 pure barrier + reflect 25%." },
+        { id:'telescope', name:"Telescope", slug:"telescope", owner:"Support / Saver", isAnt:true, desc:"1×/tim — Aura +150 Cast Range & +150 Ranged Attack Range." }
+      ];
+
+      document.getElementById('party-split-grid').innerHTML = splitItems.map(it => {
+        const checked = !!partySplitState[it.id];
+        return `
+          <div class="split-card ${checked ? 'checked' : ''}" onclick="togglePartySplit('${it.id}')">
+            <div class="split-checkbox">${checked ? '✓' : ''}</div>
+            ${renderItemIcon(it.slug, it.name, 34, it.isAnt)}
+            <div style="min-width:0;">
+              <div style="font-size:0.84rem; font-weight:700; color:${checked ? '#6ee7b7' : '#fff'};">${it.name}</div>
+              <div style="font-size:0.7rem; color:var(--gold-light); font-weight:600;">Pembawa: ${it.owner}</div>
+              <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">${it.desc}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const q = fAntQ.toLowerCase().trim();
+      const list = Object.values(ANTIQUES).filter(a => {
+        if (fACat !== 'ALL' && a.role !== fACat) return false;
+        if (q) {
+          const cStr = a.comps.map(c => c.n).join(' ');
+          if (!`${a.name} ${a.effect} ${cStr} ${a.role}`.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('antique-grid').innerHTML = list.map(a => `
+        <article class="antique-card">
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            ${renderItemIcon(a.slug, a.name, 42, true)}
+            <div>
+              <h3 style="font-size:0.95rem; color:var(--gold-light);">${a.name}</h3>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;">
+                <span style="font-size:0.71rem; font-weight:700; padding:2px 7px; border-radius:6px; background:rgba(212,163,83,0.16); color:var(--gold-light);">${a.gold}</span>
+                <span style="font-size:0.68rem; padding:2px 7px; border-radius:6px; background:var(--bg-input); color:var(--text-muted); border:1px solid var(--border-card);">${a.pool}</span>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.79rem; color:var(--text-main);">${a.effect}</p>
+          <div class="recipe-box">
+            <div style="font-size:0.72rem; color:#6ee7b7; font-weight:700;">Komponen Awal (${a.scroll}):</div>
+            <div class="comp-row">
+              ${a.comps.map(c => `<span class="comp-chip">${renderItemIcon(c.s, c.n, 18, false)}${c.n}</span>`).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function togglePartySplit(id) {
+      partySplitState[id] = !partySplitState[id];
+      persist();
+      renderAntiquesTab();
+    }
+    function resetPartySplit() {
+      partySplitState = {};
+      persist();
+      renderAntiquesTab();
+    }
+
+    // =========================================================================
+    // 10. TAB 4: PANDUAN 4 ROLE
+    // =========================================================================
+    function renderRolesTab() {
+      const configs = [
+        { key:'carry', title:'🔴 Carry / Boss DPS',
+          job:'Fokus single-target DPS untuk menembus damage check Cogliacci & The Encore.',
+          antiques:['Ballista',"Watcher's Gaze",'Treads of Ermacor'],
+          regs:'Daedalus, Satanic, Eul\'s ➔ Wind Waker, Blink Dagger.' },
+        { key:'tank', title:'🟠 Tank / Frontliner',
+          job:'Menahan aggro mob (Stage 1–14), membawa aura tim, memecahkan Casket, & menjaga carry hidup.',
+          antiques:['Minotaur Horn',"Arcanist's Armor",'Paladin Sword'],
+          regs:'Ristul\'s Devotion (1×/tim), Blink Dagger, Wind Waker.' },
+        { key:'support', title:'🟢 Support / Saver',
+          job:'Menambah range tim, memberi heal/shield/dispel, & menyelamatkan carry dari Wheels.',
+          antiques:['Telescope','Force Boots','Trickster Cloak'],
+          regs:'Wind Waker, Ristul\'s Devotion (jika tank tidak beli), Octarine Core.' },
+        { key:'caster', title:'🟣 Caster / Utility',
+          job:'Wave clear AoE cepat, kontrol area, & spam skill utilitas dengan CDR maksimal.',
+          antiques:['Spell Prism','Timeless Relic','Trident'],
+          regs:'Octarine Core (stack Spell Prism), Wind Waker, Blink Dagger.' }
+      ];
+
+      document.getElementById('role-matrix').innerHTML = configs.map(c => {
+        const hs = HEROES.filter(h => h.role === c.key);
+        return `
+          <div class="role-fb-col ${c.key}">
+            <div>
+              <h3 style="font-family:var(--font-display); font-size:1.05rem; color:#fff;">${c.title}</h3>
+              <p style="font-size:0.76rem; color:var(--text-muted);">${hs.length} Hero di Role ini</p>
+            </div>
+            <div>
+              <div style="font-size:0.7rem; font-weight:800; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">Tugas Utama</div>
+              <p style="font-size:0.79rem; color:var(--text-muted);">${c.job}</p>
+            </div>
+            <div>
+              <div style="font-size:0.7rem; font-weight:800; color:var(--gold); text-transform:uppercase; margin-bottom:5px;">Prioritas Antique</div>
+              <div class="mini-icons-row">
+                ${c.antiques.map(an => {
+                  const a = ANTIQUES[an];
+                  return a ? `<div class="mini-chip">${renderItemIcon(a.slug, a.name, 20, true)}<span>${a.name}</span></div>` : '';
+                }).join('')}
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.7rem; font-weight:800; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">Item Reguler Wajib</div>
+              <p style="font-size:0.79rem; color:var(--text-muted);">${c.regs}</p>
+            </div>
+            <div>
+              <div style="font-size:0.7rem; font-weight:800; color:var(--gold); text-transform:uppercase; margin-bottom:6px;">Hero di Role Ini (Klik Detail)</div>
+              <div class="hero-jump-list">
+                ${hs.map(h => `<button class="hero-jump-btn" onclick="openHeroModal('${h.id}')">${h.name} <span style="color:var(--gold);font-size:0.68rem;">${h.tier}</span></button>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. EVENT LISTENERS & INIT
+    // =========================================================================
+    document.getElementById('hero-search').addEventListener('input', e => { fHeroQ = e.target.value; renderHeroes(); });
+    document.getElementById('status-filter').addEventListener('change', e => { fStatus = e.target.value; renderHeroes(); });
+    document.querySelectorAll('#role-pills .filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fRole = btn.dataset.role;
+        document.querySelectorAll('#role-pills .filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderHeroes();
+      });
+    });
+    document.querySelectorAll('#tier-pills .filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fTier = btn.dataset.tier;
+        document.querySelectorAll('#tier-pills .filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderHeroes();
+      });
+    });
+
+    document.getElementById('fb-search').addEventListener('input', e => { fFbQ = e.target.value; renderFallbackTab(); });
+    document.querySelectorAll('#fb-role-pills .filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fFbRole = btn.dataset.fbrole;
+        document.querySelectorAll('#fb-role-pills .filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderFallbackTab();
+      });
+    });
+
+    document.getElementById('antique-search').addEventListener('input', e => { fAntQ = e.target.value; renderAntiquesTab(); });
+    document.querySelectorAll('#antique-role-pills .filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fACat = btn.dataset.acat;
+        document.querySelectorAll('#antique-role-pills .filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderAntiquesTab();
+      });
+    });
+
+    updateHeaderProgress();
+    renderHeroes();
+    renderFallbackTab();
+    renderAntiquesTab();
+    renderRolesTab();
+  </script>
+</body>
+</html>
